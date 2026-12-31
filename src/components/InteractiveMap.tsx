@@ -140,82 +140,81 @@ export function InteractiveMap({
   return (
     <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)] overflow-hidden flex flex-col">
       {/* Compact toolbar */}
-      <div className="px-4 py-2.5 border-b border-[#A9C7D1]/45 flex flex-wrap items-center justify-between gap-2 bg-[#F8F3E8]/75">
-        <p className="text-xs text-[#596164] hidden sm:block">
+      <div className="px-3 sm:px-4 py-2.5 border-b border-[#A9C7D1]/45 flex flex-wrap items-center justify-between gap-2 bg-[#F8F3E8]/80">
+        <p className="text-xs font-medium text-[#3C4446] hidden md:block">
           {UI_TEXT.map.hint[lang]}
         </p>
 
-        <div className="flex flex-wrap items-center justify-end gap-1.5 w-full sm:w-auto sm:ml-auto">
-          <button
-            type="button"
-            onClick={() => setShowLabels((v) => !v)}
-            aria-pressed={showLabels}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              showLabels
-                ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
-                : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_3px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9]'
-            }`}
-          >
-            <Tag className="w-3.5 h-3.5" strokeWidth={1.75} />
-            {UI_TEXT.map.labels[lang]}
-          </button>
-
-          {routeStops.length >= 2 && (
+        <div className="flex flex-wrap items-center justify-between md:justify-end gap-2 w-full md:w-auto md:ml-auto">
+          <div className="inline-flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => setShowRouteLine((v) => !v)}
-              aria-pressed={showRouteLine}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                showRouteLine
-                  ? 'bg-[#D9A04B] text-[#2C3335] shadow-sm'
-                  : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_3px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9]'
+              onClick={() => setShowLabels((v) => !v)}
+              aria-pressed={showLabels}
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                showLabels
+                  ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
+                  : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_3px_rgba(44,51,53,0.1)] hover:bg-[#EFE8D9]'
               }`}
             >
-              <RouteIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
-              {UI_TEXT.map.showRoute[lang]}
+              <Tag className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} />
+              {UI_TEXT.map.labels[lang]}
             </button>
-          )}
 
-          <div
-            aria-hidden="true"
-            className="w-px h-5 bg-[#A9C7D1]/60 mx-1 hidden sm:block"
-          />
+            {routeStops.length >= 2 && (
+              <button
+                type="button"
+                onClick={() => setShowRouteLine((v) => !v)}
+                aria-pressed={showRouteLine}
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  showRouteLine
+                    ? 'bg-[#D9A04B] text-[#2C3335] shadow-sm'
+                    : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_3px_rgba(44,51,53,0.1)] hover:bg-[#EFE8D9]'
+                }`}
+              >
+                <RouteIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} />
+                {UI_TEXT.map.showRoute[lang]}
+              </button>
+            )}
+          </div>
 
-          <button
-            type="button"
-            onClick={() => applyZoom(-0.3)}
-            disabled={zoom <= MIN_ZOOM}
-            aria-label={UI_TEXT.map.zoomOut[lang]}
-            className="p-2 text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_3px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] disabled:opacity-35 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
-          >
-            <Minus className="w-3.5 h-3.5" strokeWidth={2} />
-          </button>
-
-          <span className="text-xs font-semibold text-[#596164] w-10 text-center tabular-nums">
-            {Math.round(zoom * 100)}%
-          </span>
-
-          <button
-            type="button"
-            onClick={() => applyZoom(0.3)}
-            disabled={zoom >= MAX_ZOOM}
-            aria-label={UI_TEXT.map.zoomIn[lang]}
-            className="p-2 text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_3px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] disabled:opacity-35 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
-          >
-            <Plus className="w-3.5 h-3.5" strokeWidth={2} />
-          </button>
-
-          {zoom > 1 && (
+          <div className="inline-flex items-center gap-0.5 p-0.5 bg-[#EFE8D9] rounded-full shrink-0">
             <button
               type="button"
-              onClick={resetView}
-              aria-label={UI_TEXT.map.resetView[lang]}
-              title={UI_TEXT.map.resetView[lang]}
-              className="p-2 text-[#165B73] bg-[#A9C7D1]/35 hover:bg-[#A9C7D1]/55 rounded-full transition-colors cursor-pointer"
+              onClick={() => applyZoom(-0.3)}
+              disabled={zoom <= MIN_ZOOM}
+              aria-label={UI_TEXT.map.zoomOut[lang]}
+              className="p-1.5 sm:p-2 text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_2px_rgba(44,51,53,0.08)] hover:bg-[#F8F3E8] disabled:opacity-40 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
-              <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
+              <Minus className="w-3.5 h-3.5" strokeWidth={2.2} />
             </button>
-          )}
+
+            <span className="text-[11px] sm:text-xs font-semibold text-[#2C3335] w-9 sm:w-10 text-center tabular-nums">
+              {Math.round(zoom * 100)}%
+            </span>
+
+            <button
+              type="button"
+              onClick={() => applyZoom(0.3)}
+              disabled={zoom >= MAX_ZOOM}
+              aria-label={UI_TEXT.map.zoomIn[lang]}
+              className="p-1.5 sm:p-2 text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_2px_rgba(44,51,53,0.08)] hover:bg-[#F8F3E8] disabled:opacity-40 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
+            </button>
+
+            {zoom > 1 && (
+              <button
+                type="button"
+                onClick={resetView}
+                aria-label={UI_TEXT.map.resetView[lang]}
+                title={UI_TEXT.map.resetView[lang]}
+                className="p-1.5 sm:p-2 ml-0.5 text-[#165B73] bg-[#A9C7D1]/45 hover:bg-[#A9C7D1]/65 rounded-full transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" strokeWidth={2.2} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -243,7 +242,7 @@ export function InteractiveMap({
           }}
         >
           {imgFailed ? (
-            <div className="w-full h-full flex items-center justify-center bg-[#EFE8D9] text-[#596164] rounded-xl border border-[#A9C7D1]/60">
+            <div className="w-full h-full flex items-center justify-center bg-[#EFE8D9] text-[#3C4446] rounded-xl border border-[#A9C7D1]/60">
               <p className="text-sm font-medium px-6 text-center">
                 {lang === 'ru'
                   ? 'Карта временно недоступна. Воспользуйтесь списком мест ниже.'
@@ -389,10 +388,10 @@ export function InteractiveMap({
       {/* Clean horizontal index strip below the map */}
       <div className="px-4 sm:px-5 py-4 border-t border-[#A9C7D1]/45 bg-[#FFFDF9]">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <h3 className="text-xs font-semibold tracking-wider uppercase text-[#596164]">
+          <h3 className="text-xs font-semibold tracking-wider uppercase text-[#3C4446]">
             {UI_TEXT.map.legendTitle[lang]} · {UI_TEXT.zones[zone][lang]}
           </h3>
-          <span className="text-xs text-[#596164] tabular-nums">
+          <span className="text-xs text-[#3C4446] tabular-nums">
             {allZoneLandmarks.length}
           </span>
         </div>

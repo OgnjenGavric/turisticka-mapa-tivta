@@ -30,7 +30,7 @@ export function VirtualTour({ lang }: VirtualTourProps) {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73]">
             {UI_TEXT.tour.title[lang]}
           </h1>
-          <p className="text-sm sm:text-[15px] text-[#596164] mt-1.5 max-w-2xl">
+          <p className="text-sm sm:text-[15px] text-[#3C4446] mt-1.5 max-w-2xl">
             {UI_TEXT.tour.subtitle[lang]}
           </p>
         </div>
@@ -103,7 +103,7 @@ export function VirtualTour({ lang }: VirtualTourProps) {
         </div>
       </div>
 
-      <p className="text-xs text-[#596164] max-w-3xl leading-relaxed">
+      <p className="text-xs text-[#3C4446] max-w-3xl leading-relaxed">
         {UI_TEXT.tour.fallbackNote[lang]}{' '}
         <a
           href={VIRTUAL_TOUR_URL}

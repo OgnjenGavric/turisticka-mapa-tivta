@@ -60,7 +60,7 @@ export function LandmarkDetail({
               className="w-20 h-20 sm:w-22 sm:h-22"
             />
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#596164] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#3C4446] tabular-nums">
                 <span>
                   {String(landmark.number).padStart(2, '0')}
                 </span>
@@ -81,7 +81,7 @@ export function LandmarkDetail({
               type="button"
               onClick={onClose}
               aria-label={UI_TEXT.detail.close[lang]}
-              className="p-2 -mr-1 -mt-1 text-[#596164] hover:text-[#2C3335] bg-[#EFE8D9] hover:bg-[#E6DEC9] rounded-full transition-colors cursor-pointer shrink-0"
+              className="p-2 -mr-1 -mt-1 text-[#3C4446] hover:text-[#2C3335] bg-[#EFE8D9] hover:bg-[#E6DEC9] rounded-full transition-colors cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" strokeWidth={1.75} />
             </button>
@@ -139,7 +139,7 @@ export function LandmarkDetail({
 
         {/* Highlights */}
         <div>
-          <h3 className="font-sans text-xs font-semibold tracking-wider text-[#596164] uppercase mb-2.5">
+          <h3 className="font-sans text-xs font-semibold tracking-wider text-[#3C4446] uppercase mb-2.5">
             {UI_TEXT.detail.highlights[lang]}
           </h3>
           <ul className="space-y-2 text-sm text-[#2C3335]">
@@ -160,7 +160,7 @@ export function LandmarkDetail({
         {/* Hairline definition list metadata */}
         <dl className="divide-y divide-[#A9C7D1]/35 border-t border-b border-[#A9C7D1]/40 text-sm">
           <div className="py-2.5 flex items-baseline justify-between gap-4">
-            <dt className="text-[#596164] shrink-0">
+            <dt className="text-[#3C4446] shrink-0">
               {UI_TEXT.detail.duration[lang]}
             </dt>
             <dd className="text-[#2C3335] font-medium text-right tabular-nums">
@@ -168,7 +168,7 @@ export function LandmarkDetail({
             </dd>
           </div>
           <div className="py-2.5 flex items-baseline justify-between gap-4">
-            <dt className="text-[#596164] shrink-0">
+            <dt className="text-[#3C4446] shrink-0">
               {UI_TEXT.detail.bestTime[lang]}
             </dt>
             <dd className="text-[#2C3335] font-medium text-right">
@@ -176,7 +176,7 @@ export function LandmarkDetail({
             </dd>
           </div>
           <div className="py-2.5 flex items-baseline justify-between gap-4">
-            <dt className="text-[#596164] shrink-0">
+            <dt className="text-[#3C4446] shrink-0">
               {UI_TEXT.detail.access[lang]}
             </dt>
             <dd className="text-[#2C3335] text-right">
@@ -184,7 +184,7 @@ export function LandmarkDetail({
             </dd>
           </div>
           <div className="py-2.5 flex items-baseline justify-between gap-4">
-            <dt className="text-[#596164] shrink-0">
+            <dt className="text-[#3C4446] shrink-0">
               {UI_TEXT.detail.coordinates[lang]}
             </dt>
             <dd className="text-[#2C3335] text-xs tabular-nums text-right">

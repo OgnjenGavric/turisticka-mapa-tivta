@@ -45,7 +45,7 @@ export function RoutePlanner({
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73] mt-1">
             {UI_TEXT.route.title[lang]}
           </h1>
-          <p className="text-sm sm:text-[15px] text-[#596164] mt-1.5 max-w-2xl">
+          <p className="text-sm sm:text-[15px] text-[#3C4446] mt-1.5 max-w-2xl">
             {UI_TEXT.route.subtitle[lang]}
           </p>
         </div>
@@ -68,7 +68,7 @@ export function RoutePlanner({
           <h2 className="font-display text-xl font-bold text-[#165B73]">
             {UI_TEXT.route.emptyTitle[lang]}
           </h2>
-          <p className="text-sm text-[#596164] mt-2 leading-relaxed">
+          <p className="text-sm text-[#3C4446] mt-2 leading-relaxed">
             {UI_TEXT.route.emptyDesc[lang]}
           </p>
         </div>
@@ -90,7 +90,7 @@ export function RoutePlanner({
                   className="w-14 h-14"
                 />
                 <div className="min-w-0">
-                  <div className="text-xs text-[#596164] tabular-nums flex flex-wrap items-center gap-x-1.5">
+                  <div className="text-xs text-[#3C4446] tabular-nums flex flex-wrap items-center gap-x-1.5">
                     <span>{UI_TEXT.zones[stop.zone][lang]}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-medium text-[#8C6A48]">
@@ -119,7 +119,7 @@ export function RoutePlanner({
                   onClick={() => onMoveStop(idx, -1)}
                   disabled={idx === 0}
                   aria-label={UI_TEXT.route.moveUp[lang]}
-                  className="p-2 text-[#596164] bg-[#EFE8D9] hover:text-[#2C3335] hover:bg-[#E6DEC9] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="p-2 text-[#3C4446] bg-[#EFE8D9] hover:text-[#2C3335] hover:bg-[#E6DEC9] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ArrowUp className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -128,7 +128,7 @@ export function RoutePlanner({
                   onClick={() => onMoveStop(idx, 1)}
                   disabled={idx === savedStops.length - 1}
                   aria-label={UI_TEXT.route.moveDown[lang]}
-                  className="p-2 text-[#596164] bg-[#EFE8D9] hover:text-[#2C3335] hover:bg-[#E6DEC9] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="p-2 text-[#3C4446] bg-[#EFE8D9] hover:text-[#2C3335] hover:bg-[#E6DEC9] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ArrowDown className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -166,7 +166,7 @@ export function RoutePlanner({
                 <h3 className="font-display text-xl font-bold text-[#165B73] mt-1">
                   {route.title[lang]}
                 </h3>
-                <p className="text-sm text-[#2C3335]/85 leading-relaxed mt-2">
+                <p className="text-sm text-[#2C3335] leading-relaxed mt-2">
                   {route.subtitle[lang]}
                 </p>
               </div>

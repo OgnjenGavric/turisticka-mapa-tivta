@@ -244,7 +244,7 @@ export default function App() {
                 <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#165B73]">
                   {UI_TEXT.hero.title[lang]}
                 </h1>
-                <p className="text-sm text-[#596164] mt-1 max-w-2xl">
+                <p className="text-sm text-[#3C4446] mt-1 max-w-2xl">
                   {UI_TEXT.hero.subtitle[lang]}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export default function App() {
                       className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         isActive
                           ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
-                          : 'text-[#596164] hover:text-[#2C3335]'
+                          : 'text-[#3C4446] hover:text-[#2C3335]'
                       }`}
                     >
                       <ZoneIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -353,7 +353,7 @@ export default function App() {
                   {lang === 'ru' ? 'Все места' : lang === 'cg' ? 'Sve lokacije' : 'See all'}
                 </button>
               </div>
-              <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 snap-x">
+              <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 py-1.5 scroll-px-4 snap-x">
                 {browseLandmarks.map((spot) => {
                   const active = selectedLandmark.id === spot.id;
                   return (
@@ -363,7 +363,7 @@ export default function App() {
                       onClick={() => handleSelectLandmark(spot.id)}
                       className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
                         active
-                          ? 'ring-2 ring-[#D46A43] bg-[#FFFDF9]'
+                          ? 'ring-2 ring-inset ring-[#D46A43] bg-[#FFFDF9]'
                           : 'hover:bg-[#FFFDF9]/90'
                       }`}
                     >
@@ -374,7 +374,7 @@ export default function App() {
                         className="w-12 h-12"
                       />
                       <div className="min-w-0">
-                        <p className="text-[11px] text-[#596164] tabular-nums truncate">
+                        <p className="text-[11px] text-[#3C4446] tabular-nums truncate">
                           {spot.number}. · {spot.visitDuration[lang]}
                         </p>
                         <p className="text-xs font-semibold text-[#2C3335] leading-snug line-clamp-2 mt-0.5">
@@ -461,7 +461,7 @@ export default function App() {
       </main>
 
       <footer className="hidden md:block border-t border-[#A9C7D1]/50 mt-10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#596164]">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3C4446]">
           <p>{UI_TEXT.footer.source[lang]}</p>
           <div className="flex items-center gap-5">
             <button

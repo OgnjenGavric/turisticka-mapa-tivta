@@ -67,7 +67,7 @@ export function Header({
                 className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm ${
                   isActive
                     ? 'text-[#165B73] font-semibold'
-                    : 'text-[#596164] hover:text-[#2C3335]'
+                    : 'text-[#3C4446] hover:text-[#2C3335]'
                 }`}
               >
                 {label}
@@ -108,7 +108,7 @@ export function Header({
                   className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
                     active
                       ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
-                      : 'text-[#596164] hover:text-[#2C3335]'
+                      : 'text-[#3C4446] hover:text-[#2C3335]'
                   }`}
                 >
                   {opt.label}

@@ -103,7 +103,7 @@ export function PWAInstallButton({ lang }: PWAInstallButtonProps) {
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label={COPY.close[lang]}
-                  className="p-1.5 rounded-full bg-[#EFE8D9] text-[#596164] hover:text-[#2C3335] cursor-pointer shrink-0"
+                  className="p-1.5 rounded-full bg-[#EFE8D9] text-[#3C4446] hover:text-[#2C3335] cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" strokeWidth={2} />
                 </button>
@@ -130,7 +130,7 @@ export function PWAInstallButton({ lang }: PWAInstallButtonProps) {
                 </li>
               </ol>
 
-              <p className="text-xs text-[#596164] bg-[#F8F3E8] rounded-2xl px-3.5 py-2.5 border border-[#D9A04B]/30">
+              <p className="text-xs text-[#3C4446] bg-[#F8F3E8] rounded-2xl px-3.5 py-2.5 border border-[#D9A04B]/30">
                 {COPY.iosNote[lang]}
               </p>
 

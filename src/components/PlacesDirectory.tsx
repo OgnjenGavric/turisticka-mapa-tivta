@@ -81,7 +81,7 @@ export function PlacesDirectory({
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73] mt-1">
           {UI_TEXT.places.title[lang]}
         </h1>
-        <p className="text-sm sm:text-[15px] text-[#596164] mt-1.5 max-w-2xl">
+        <p className="text-sm sm:text-[15px] text-[#3C4446] mt-1.5 max-w-2xl">
           {UI_TEXT.places.subtitle[lang]}
         </p>
       </div>
@@ -99,7 +99,7 @@ export function PlacesDirectory({
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   zoneFilter === z
                     ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
-                    : 'text-[#596164] hover:text-[#2C3335]'
+                    : 'text-[#3C4446] hover:text-[#2C3335]'
                 }`}
               >
                 {UI_TEXT.zones[z][lang]}
@@ -130,7 +130,7 @@ export function PlacesDirectory({
         {/* Search input */}
         <div className="relative w-full lg:w-72 shrink-0">
           <Search
-            className="w-4 h-4 text-[#596164] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#3C4446] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             strokeWidth={1.75}
           />
           <input
@@ -138,7 +138,7 @@ export function PlacesDirectory({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={UI_TEXT.places.searchPlaceholder[lang]}
-            className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FFFDF9] rounded-full text-[#2C3335] placeholder:text-[#7A8285] shadow-[0_1px_6px_rgba(44,51,53,0.08)] focus:outline-none focus:ring-2 focus:ring-[#165B73]/35"
+            className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FFFDF9] rounded-full text-[#2C3335] placeholder:text-[#596164] shadow-[0_1px_6px_rgba(44,51,53,0.08)] focus:outline-none focus:ring-2 focus:ring-[#165B73]/35"
           />
           {query && (
             <button
@@ -151,7 +151,7 @@ export function PlacesDirectory({
                     ? 'Obriši pretragu'
                     : 'Clear search'
               }
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#596164] hover:text-[#2C3335] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#3C4446] hover:text-[#2C3335] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -162,7 +162,7 @@ export function PlacesDirectory({
       {/* Results grid */}
       {filtered.length === 0 ? (
         <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_12px_rgba(44,51,53,0.07)] p-10 text-center">
-          <p className="text-sm text-[#596164]">{UI_TEXT.places.noResults[lang]}</p>
+          <p className="text-sm text-[#3C4446]">{UI_TEXT.places.noResults[lang]}</p>
           <button
             type="button"
             onClick={clearAll}
@@ -189,7 +189,7 @@ export function PlacesDirectory({
                       className="w-16 h-16"
                     />
                     <div className="min-w-0">
-                      <div className="text-xs text-[#596164] tabular-nums flex flex-wrap items-center gap-x-1.5">
+                      <div className="text-xs text-[#3C4446] tabular-nums flex flex-wrap items-center gap-x-1.5">
                         <span>{String(spot.number).padStart(2, '0')}</span>
                         <span aria-hidden="true">·</span>
                         <span>{UI_TEXT.zones[spot.zone][lang]}</span>
@@ -203,7 +203,7 @@ export function PlacesDirectory({
                       </h2>
                     </div>
                   </div>
-                  <p className="text-sm text-[#2C3335]/85 leading-relaxed">
+                  <p className="text-sm text-[#2C3335] leading-relaxed">
                     {spot.shortDesc[lang]}
                   </p>
                 </div>

@@ -55,7 +55,7 @@ export function BottomNav({
               onClick={() => onSelectTab(key)}
               aria-current={isActive ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors duration-150 focus-visible:outline-none ${
-                isActive ? 'text-[#165B73]' : 'text-[#596164] active:text-[#2C3335]'
+                isActive ? 'text-[#165B73]' : 'text-[#3C4446] active:text-[#2C3335]'
               }`}
             >
               <span
