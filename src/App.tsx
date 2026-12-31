@@ -82,7 +82,9 @@ export default function App() {
       typeof window !== 'undefined' &&
       window.innerWidth < 1024,
   );
-  const [markerHighlightActive, setMarkerHighlightActive] = useState<boolean>(true);
+  const [markerHighlightActive, setMarkerHighlightActive] = useState<boolean>(
+    initialLink.hasExplicitPlace,
+  );
   const [hasExplicitSelection, setHasExplicitSelection] = useState<boolean>(
     initialLink.hasExplicitPlace,
   );
@@ -189,7 +191,7 @@ export default function App() {
       if (next.zone) setActiveZone(next.zone);
       if (next.landmarkId) setSelectedId(next.landmarkId);
       setHasExplicitSelection(next.hasExplicitPlace);
-      setMarkerHighlightActive(true);
+      setMarkerHighlightActive(next.hasExplicitPlace);
       setActiveCategory('all');
       if (next.hasExplicitPlace && window.innerWidth < 1024) {
         setMobileSheetOpen(true);
@@ -248,7 +250,7 @@ export default function App() {
     clearOpenTimer();
     setActiveZone(zone);
     setActiveCategory('all');
-    setMarkerHighlightActive(true);
+    setMarkerHighlightActive(false);
     setHasExplicitSelection(false);
     const first = LANDMARKS.find((l) => l.zone === zone && l.number === (zone === 'town' ? 4 : 7));
     if (first) setSelectedId(first.id);

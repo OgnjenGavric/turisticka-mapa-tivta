@@ -94,9 +94,9 @@ export const UI_TEXT = {
       ru: 'Туристическая карта Тивата',
     },
     subtitle: {
-      cg: '18 lokacija grada, plaža, marina i ostrva. Klikni na tačku za detalje.',
-      en: '18 landmarks, beaches, marinas, and islands. Tap any point for details.',
-      ru: '18 мест города, пляжей, марин и островов. Нажмите на точку для деталей.',
+      cg: 'Lako pronađi znamenitosti, plaže, parkove, marine i ostrva koja Tivat nudi na jednom mjestu. Istraži mapu i isplaniraj svoju rutu obilaska.',
+      en: 'Easily find the landmarks, beaches, parks, marinas, and islands Tivat offers in one place. Explore the map and plan your visit.',
+      ru: 'Легко находите достопримечательности, пляжи, парки, марины и острова Тивата в одном месте. Изучайте карту и планируйте свой маршрут.',
     },
   },
   map: {
