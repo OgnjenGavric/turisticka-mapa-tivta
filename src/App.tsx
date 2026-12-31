@@ -24,6 +24,7 @@ import { LandmarkMedallion } from './components/LandmarkMedallion';
 import { PlacesDirectory } from './components/PlacesDirectory';
 import { VirtualTour } from './components/VirtualTour';
 import { RoutePlanner } from './components/RoutePlanner';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const STORAGE_SAVED_KEY = 'tivat-map-saved-v1';
 const STORAGE_LANG_KEY = 'tivat-map-lang-v1';
@@ -499,6 +500,8 @@ export default function App() {
           scrollToTop();
         }}
       />
+
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { ActiveTab, Language, UI_TEXT } from '../data/landmarks';
 import { TivatLogo } from './TivatLogo';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   lang: Language;
@@ -81,36 +82,40 @@ export function Header({
           })}
         </nav>
 
-        <div
-          role="group"
-          aria-label={
-            lang === 'ru'
-              ? 'Выбор языка'
-              : lang === 'cg'
-                ? 'Izbor jezika'
-                : 'Language selector'
-          }
-          className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full shrink-0"
-        >
-          {LANG_OPTIONS.map((opt) => {
-            const active = lang === opt.code;
-            return (
-              <button
-                key={opt.code}
-                type="button"
-                onClick={() => onSelectLang(opt.code)}
-                aria-label={opt.aria}
-                aria-pressed={active}
-                className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
-                  active
-                    ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
-                    : 'text-[#596164] hover:text-[#2C3335]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <PWAInstallButton lang={lang} />
+
+          <div
+            role="group"
+            aria-label={
+              lang === 'ru'
+                ? 'Выбор языка'
+                : lang === 'cg'
+                  ? 'Izbor jezika'
+                  : 'Language selector'
+            }
+            className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full shrink-0"
+          >
+            {LANG_OPTIONS.map((opt) => {
+              const active = lang === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => onSelectLang(opt.code)}
+                  aria-label={opt.aria}
+                  aria-pressed={active}
+                  className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
+                    active
+                      ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
+                      : 'text-[#596164] hover:text-[#2C3335]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </header>

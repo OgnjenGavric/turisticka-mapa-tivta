@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tivat">
+  <rect width="512" height="512" rx="108" fill="#165B73" />
+  <circle cx="155" cy="175" r="35" fill="#D46A43" />
+  <g
+    transform="translate(92, 92) scale(3.22) translate(-446, -12)"
+    fill="none"
+    stroke="#FFFDF9"
+    stroke-width="6.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M505 12 L488 42 C484 49 485 57 489 65 L496 78 C499 85 493 90 484 89 C477 88 470 83 462 78" />
+    <path d="M532 28 L512 49 C508 55 508 62 510 70 L511 88 C511 97 503 102 493 99 C484 97 476 92 466 87" />
+    <path d="M446 94 C458 94 468 101 478 108 C484 113 490 114 500 114 L548 114" />
+  </g>
+</svg>
