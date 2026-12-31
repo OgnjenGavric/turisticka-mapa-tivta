@@ -118,18 +118,14 @@ export function LandmarkDetail({
 
   return (
     <article
-      className={`bg-[#FFFDF9] overflow-hidden flex flex-col ${
+      className={`bg-[#FFFDF9] overflow-hidden flex flex-col popup-ambient ${
         isModal
-          ? 'max-h-[86dvh] rounded-3xl popup-ambient'
+          ? 'max-h-[86dvh] rounded-3xl'
           : 'rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)]'
       }`}
     >
       {/* Header block with medallion + title */}
-      <div
-        className={`relative z-[1] p-4 sm:p-6 border-b border-[#A9C7D1]/45 shrink-0 ${
-          isModal ? 'bg-transparent' : 'bg-[#FFFDF9]'
-        }`}
-      >
+      <div className="relative z-[1] p-4 sm:p-6 border-b border-[#A9C7D1]/45 shrink-0 bg-transparent">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-4 min-w-0">
             <LandmarkMedallion
@@ -177,15 +173,15 @@ export function LandmarkDetail({
             onClick={() => onToggleSave(landmark.id)}
             className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm ${
               isSaved
-                ? 'bg-[#D9A04B] text-[#2C3335] hover:bg-[#C9903C]'
+                ? 'bg-[#4D6A4D] text-[#FFFDF9] hover:bg-[#3F593F]'
                 : 'bg-[#B8512D] text-[#FFFDF9] hover:bg-[#9D4323]'
             }`}
           >
-            <Bookmark
-              className="w-3.5 h-3.5"
-              strokeWidth={2}
-              fill={isSaved ? 'currentColor' : 'none'}
-            />
+            {isSaved ? (
+              <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
+            ) : (
+              <Bookmark className="w-3.5 h-3.5" strokeWidth={2} />
+            )}
             {isSaved ? UI_TEXT.detail.saved[lang] : UI_TEXT.detail.save[lang]}
           </button>
 

@@ -34,9 +34,9 @@ export function TivatLogo({
       <path d="M149 62 L176 66 L190 115 L169 115 Z" fill={color} />
       <path d="M213 62 L241 55 L220 115 L200 115 Z" fill={color} />
 
-      {/* a — wide geometric bowl with slanted top stroke */}
+      {/* a — bold geometric bowl aligned flush at y=63 matching original Tivat wordmark */}
       <path
-        d="M250 67 C259 63 274 62 292 63 C312 64 320 74 320 90 L320 115 L298 115 L298 109 C290 115 276 117 264 115 C249 112 243 105 244 95 C245 84 258 80 278 80 L298 80 L298 78 C298 72 292 69 280 69 C269 69 260 72 250 76 Z M265 96 C265 102 271 105 280 105 C290 105 297 101 298 93 L298 89 L279 89 C270 89 265 91 265 96 Z"
+        d="M249 63 L293 63 C312 63 321 72 321 87 L321 115 L298 115 L298 109 C290 114 277 116 264 115 C249 113 243 105 244 96 C245 87 258 83 278 83 L298 83 L298 81 C298 78 292 77 280 77 L248 77 Z M265 98 C265 102 271 104 280 104 C290 104 297 100 298 94 L298 92 L279 92 C270 92 265 94 265 98 Z"
         fill={color}
       />
 

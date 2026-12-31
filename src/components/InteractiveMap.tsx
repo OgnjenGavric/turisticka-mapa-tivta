@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Check,
   Minus,
   Plus,
   RotateCcw,
@@ -244,7 +245,7 @@ export function InteractiveMap({
         }`}
       >
         <div
-          className="relative w-full transition-transform duration-150 ease-out"
+          className="relative z-[1] w-full transition-transform duration-150 ease-out"
           style={{
             maxWidth: zone === 'town' ? '660px' : '100%',
             aspectRatio: `${asset.width} / ${asset.height}`,
@@ -441,8 +442,8 @@ export function InteractiveMap({
       </div>
 
       {/* Clean horizontal index strip below the map */}
-      <div className="px-4 sm:px-5 py-4 border-t border-[#A9C7D1]/45 bg-[#FFFDF9]">
-        <div className="flex items-center justify-between gap-2 mb-2.5">
+      <div className="px-4 sm:px-5 py-4 border-t border-[#A9C7D1]/45 bg-[#FFFDF9] popup-ambient overflow-hidden">
+        <div className="relative z-[1] flex items-center justify-between gap-2 mb-2.5">
           <h3 className="text-xs font-semibold tracking-wider uppercase text-[#3C4446]">
             {UI_TEXT.map.legendTitle[lang]} · {UI_TEXT.zones[zone][lang]}
           </h3>
@@ -450,7 +451,7 @@ export function InteractiveMap({
             {allZoneLandmarks.length}
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
+        <div className="relative z-[1] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
           {allZoneLandmarks.map((spot) => {
             const isSelected = selectedId === spot.id;
             const isFilteredMatch =
@@ -480,7 +481,8 @@ export function InteractiveMap({
                 </span>
                 <span className="truncate">{spot.name[lang]}</span>
                 {isSaved && (
-                  <span className="ml-auto px-2 py-0.5 rounded-full bg-[#D9A04B]/22 text-[10px] font-semibold text-[#2C3335] shrink-0">
+                  <span className="ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#4D6A4D] text-[#FFFDF9] text-[10px] font-semibold shrink-0 shadow-xs">
+                    <Check className="w-3 h-3 shrink-0" strokeWidth={2.4} />
                     {UI_TEXT.detail.saved[lang]}
                   </span>
                 )}

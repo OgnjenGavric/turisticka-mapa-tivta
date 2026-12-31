@@ -371,7 +371,7 @@ export default function App() {
 
       <main
         ref={mainRef}
-        className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10"
+        className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-6 md:pb-8"
       >
         {activeTab === 'map' && (
           <div className="space-y-4 sm:space-y-5">
@@ -475,32 +475,34 @@ export default function App() {
                     headingRef={detailHeadingRef}
                   />
                 ) : (
-                  <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)] p-6 space-y-5">
-                    <div className="w-11 h-11 rounded-full bg-[#A9C7D1]/30 text-[#165B73] flex items-center justify-center">
-                      <MapPin className="w-5 h-5" strokeWidth={1.85} />
-                    </div>
-                    <div>
-                      <h2 className="font-display text-xl font-bold text-[#165B73] leading-snug">
-                        {UI_TEXT.map.emptySelectTitle[lang]}
-                      </h2>
-                      <p className="text-sm text-[#3C4446] leading-relaxed mt-2">
-                        {UI_TEXT.map.emptySelectDesc[lang]}
-                      </p>
-                    </div>
-                    <div className="pt-2 border-t border-[#A9C7D1]/35 flex flex-wrap gap-2">
-                      {zoneLandmarks.slice(0, 4).map((spot) => (
-                        <button
-                          key={spot.id}
-                          type="button"
-                          onClick={() => handleSelectLandmark(spot.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2C3335] bg-[#EFE8D9] hover:bg-[#A9C7D1]/35 hover:text-[#165B73] rounded-full transition-colors cursor-pointer"
-                        >
-                          <span className="font-semibold text-[#735538] tabular-nums">
-                            {spot.number}.
-                          </span>
-                          <span>{spot.name[lang]}</span>
-                        </button>
-                      ))}
+                  <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)] p-6 overflow-hidden popup-ambient">
+                    <div className="relative z-[1] space-y-5">
+                      <div className="w-11 h-11 rounded-full bg-[#A9C7D1]/30 text-[#165B73] flex items-center justify-center">
+                        <MapPin className="w-5 h-5" strokeWidth={1.85} />
+                      </div>
+                      <div>
+                        <h2 className="font-display text-xl font-bold text-[#165B73] leading-snug">
+                          {UI_TEXT.map.emptySelectTitle[lang]}
+                        </h2>
+                        <p className="text-sm text-[#3C4446] leading-relaxed mt-2">
+                          {UI_TEXT.map.emptySelectDesc[lang]}
+                        </p>
+                      </div>
+                      <div className="pt-2 border-t border-[#A9C7D1]/35 flex flex-wrap gap-2">
+                        {zoneLandmarks.slice(0, 4).map((spot) => (
+                          <button
+                            key={spot.id}
+                            type="button"
+                            onClick={() => handleSelectLandmark(spot.id)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2C3335] bg-[#EFE8D9] hover:bg-[#A9C7D1]/35 hover:text-[#165B73] rounded-full transition-colors cursor-pointer"
+                          >
+                            <span className="font-semibold text-[#735538] tabular-nums">
+                              {spot.number}.
+                            </span>
+                            <span>{spot.name[lang]}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}
@@ -548,11 +550,14 @@ export default function App() {
                         className="w-12 h-12"
                       />
                       <div className="min-w-0">
-                        <p className="text-[11px] text-[#3C4446] tabular-nums truncate">
-                          {spot.number}. · {spot.visitDuration[lang]}
-                        </p>
-                        <p className="text-xs font-semibold text-[#2C3335] leading-snug line-clamp-2 mt-0.5">
+                        <p className="text-xs font-semibold text-[#2C3335] leading-snug line-clamp-2">
+                          <span className="text-[#735538] font-bold tabular-nums mr-1">
+                            {spot.number}.
+                          </span>
                           {spot.name[lang]}
+                        </p>
+                        <p className="text-[11px] text-[#3C4446] tabular-nums truncate mt-1">
+                          {spot.visitDuration[lang]}
                         </p>
                       </div>
                     </button>
@@ -624,10 +629,23 @@ export default function App() {
         )}
       </main>
 
-      <footer className="hidden md:block border-t border-[#A9C7D1]/50 mt-10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#3C4446]">
-          <p>{UI_TEXT.footer.source[lang]}</p>
-          <div className="flex items-center gap-5">
+      <footer className="border-t border-[#A9C7D1]/50 mt-6 md:mt-10">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#3C4446]">
+          <p className="text-center md:text-left leading-relaxed">
+            {UI_TEXT.footer.source[lang]}{' '}
+            <span aria-hidden="true" className="mx-1 text-[#735538]">
+              ·
+            </span>
+            <a
+              href="https://ognjen.starprofiles.eu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#165B73] hover:text-[#B8512D] underline underline-offset-4 decoration-[#A9C7D1] hover:decoration-[#B8512D] transition-colors"
+            >
+              Ognjen
+            </a>
+          </p>
+          <div className="hidden md:flex items-center gap-5">
             <button
               type="button"
               onClick={() => setActiveTab('map')}

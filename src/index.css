@@ -82,10 +82,27 @@
 }
 
 .map-canvas-surface {
+  position: relative;
+  isolation: isolate;
   background-color: #EFE8D9;
   background-image:
     radial-gradient(rgba(22, 91, 115, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+.map-canvas-surface::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(55px);
+  opacity: 0.22;
+  background:
+    radial-gradient(circle at 18% 22%, var(--blob-a), transparent 46%),
+    radial-gradient(circle at 82% 78%, var(--blob-b), transparent 44%);
+  animation: 10s ease-in-out 0s infinite alternate none running bg-drift;
+  will-change: transform;
 }
 
 .hotspot-ring {
@@ -162,7 +179,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  .popup-ambient::before {
+  .popup-ambient::before,
+  .map-canvas-surface::before {
     animation: none !important;
   }
 

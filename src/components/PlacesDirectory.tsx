@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   Anchor,
   Bookmark,
+  Check,
   Landmark as LandmarkIcon,
   LayoutGrid,
   MapPin,
@@ -226,15 +227,15 @@ export function PlacesDirectory({
                     aria-pressed={isSaved}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isSaved
-                        ? 'text-[#2C3335] bg-[#D9A04B] hover:bg-[#C9903C] shadow-sm'
+                        ? 'text-[#FFFDF9] bg-[#4D6A4D] hover:bg-[#3F593F] shadow-sm'
                         : 'text-[#2C3335] bg-[#EFE8D9] hover:bg-[#E6DEC9]'
                     }`}
                   >
-                    <Bookmark
-                      className="w-3.5 h-3.5"
-                      strokeWidth={1.75}
-                      fill={isSaved ? 'currentColor' : 'none'}
-                    />
+                    {isSaved ? (
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
+                    ) : (
+                      <Bookmark className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    )}
                     {isSaved ? UI_TEXT.detail.saved[lang] : UI_TEXT.detail.save[lang]}
                   </button>
                 </div>
