@@ -131,6 +131,26 @@
   animation: sheetSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.popup-ambient {
+  position: relative;
+  isolation: isolate;
+}
+
+.popup-ambient::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(52px);
+  opacity: 0.15;
+  background:
+    radial-gradient(circle at 14% 16%, var(--blob-a), transparent 46%),
+    radial-gradient(circle at 86% 84%, var(--blob-b), transparent 44%);
+  animation: 10s ease-in-out 0s infinite alternate none running bg-drift;
+  will-change: transform;
+}
+
 @keyframes bg-drift {
   0% {
     transform: translate3d(-2%, -1%, 0) scale(1);
@@ -141,7 +161,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before {
+  body::before,
+  .popup-ambient::before {
     animation: none !important;
   }
 

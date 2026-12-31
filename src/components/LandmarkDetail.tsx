@@ -120,12 +120,16 @@ export function LandmarkDetail({
     <article
       className={`bg-[#FFFDF9] overflow-hidden flex flex-col ${
         isModal
-          ? 'max-h-[86dvh] rounded-3xl'
+          ? 'max-h-[86dvh] rounded-3xl popup-ambient'
           : 'rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)]'
       }`}
     >
       {/* Header block with medallion + title */}
-      <div className="p-4 sm:p-6 border-b border-[#A9C7D1]/45 shrink-0 bg-[#FFFDF9]">
+      <div
+        className={`relative z-[1] p-4 sm:p-6 border-b border-[#A9C7D1]/45 shrink-0 ${
+          isModal ? 'bg-transparent' : 'bg-[#FFFDF9]'
+        }`}
+      >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-4 min-w-0">
             <LandmarkMedallion
@@ -226,7 +230,7 @@ export function LandmarkDetail({
 
       {/* Editorial body */}
       <div
-        className={`p-4 sm:p-6 space-y-5 ${
+        className={`relative z-[1] p-4 sm:p-6 space-y-5 ${
           isModal ? 'flex-1 overflow-y-auto overscroll-contain' : ''
         }`}
       >
@@ -301,7 +305,7 @@ export function LandmarkDetail({
       </div>
 
       {/* Previous / Next footer */}
-      <div className="px-4 sm:px-6 py-3 border-t border-[#A9C7D1]/40 bg-[#F8F3E8]/80 shrink-0 flex items-center justify-between gap-2.5">
+      <div className="relative z-[1] px-4 sm:px-6 py-3 border-t border-[#A9C7D1]/40 bg-[#F8F3E8]/80 shrink-0 flex items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onPrev}
