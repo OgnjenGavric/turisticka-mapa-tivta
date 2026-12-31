@@ -1,0 +1,6 @@
+{
+  "name": "Tivat — Interaktivna turistička mapa",
+  "description": "Bilingual interactive tourist map of Tivat featuring 18 illustrated landmarks across the Town Center and the Bay, saved itinerary planning, and a 360° virtual tour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

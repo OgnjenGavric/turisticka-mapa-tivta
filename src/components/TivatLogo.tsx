@@ -1,0 +1,68 @@
+interface TivatLogoProps {
+  className?: string;
+  color?: string;
+}
+
+/**
+ * Geometric SVG reconstruction modeled closely on the chamfered "Tivat"
+ * wordmark and parallel coastal wave emblem from the illustrated tourist map.
+ */
+export function TivatLogo({
+  className = 'h-8 sm:h-9 w-auto',
+  color = '#0E4D7C',
+}: TivatLogoProps) {
+  return (
+    <svg
+      viewBox="0 0 560 124"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Tivat"
+      className={className}
+    >
+      {/* T — left edge slanted inward, straight right edge */}
+      <path
+        d="M7 33 L112 33 L112 56 L76 56 L76 115 L51 115 L51 56 L15 56 Z"
+        fill={color}
+      />
+
+      {/* i — bold dot and vertical stem */}
+      <rect x="118" y="33" width="24" height="22" fill={color} />
+      <rect x="118" y="63" width="24" height="52" fill={color} />
+
+      {/* v — sliced left arm & taller chamfered right arm with clean base gap */}
+      <path d="M149 62 L176 66 L190 115 L169 115 Z" fill={color} />
+      <path d="M213 62 L241 55 L220 115 L200 115 Z" fill={color} />
+
+      {/* a — wide geometric bowl with slanted top stroke */}
+      <path
+        d="M250 67 C259 63 274 62 292 63 C312 64 320 74 320 90 L320 115 L298 115 L298 109 C290 115 276 117 264 115 C249 112 243 105 244 95 C245 84 258 80 278 80 L298 80 L298 78 C298 72 292 69 280 69 C269 69 260 72 250 76 Z M265 96 C265 102 271 105 280 105 C290 105 297 101 298 93 L298 89 L279 89 C270 89 265 91 265 96 Z"
+        fill={color}
+      />
+
+      {/* t — solid vertical stem with chamfered right bar */}
+      <path
+        d="M336 33 L361 33 L361 63 L381 63 L387 80 L361 80 L361 115 L336 115 L336 80 L326 80 L326 63 L336 63 Z"
+        fill={color}
+      />
+
+      {/* Thin vertical hairline divider */}
+      <rect x="421" y="33" width="2.5" height="82" fill={color} />
+
+      {/* Parallel flowing coastal wave emblem */}
+      <g
+        stroke={color}
+        strokeWidth="5.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Outer left contour rising to top */}
+        <path d="M505 12 L488 42 C484 49 485 57 489 65 L498 83 C501 90 496 97 487 96 C479 95 471 89 462 84" />
+        {/* Inner right contour rising slightly lower */}
+        <path d="M532 28 L512 49 C508 55 508 62 510 70 L511 90 C511 98 504 103 494 100 C485 98 477 92 468 87" />
+        {/* Sweeping bottom sea line flowing horizontally right */}
+        <path d="M446 93 C458 93 468 100 478 108 C484 113 490 114 500 114 L548 114" />
+      </g>
+    </svg>
+  );
+}

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --color-paper: #FAF9F6;
+  --color-card: #FFFFFF;
+  --color-hairline: #E4E0D8;
+  --color-ink: #2F3236;
+  --color-muted: #5F6368;
+  --color-lapis: #0E4D7C;
+  --color-lapis-hover: #0A3B5F;
+  --color-sea: #1F7F91;
+  --color-bronze: #9A6B3B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  button, a {
+    outline-color: var(--color-lapis);
+  }
+}
+
+.map-canvas-surface {
+  background-color: #EFECE5;
+  background-image:
+    radial-gradient(rgba(14, 77, 124, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.hotspot-ring {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ring,
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

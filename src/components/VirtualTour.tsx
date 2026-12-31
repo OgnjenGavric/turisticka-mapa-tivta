@@ -1,0 +1,119 @@
+import { useEffect, useState } from 'react';
+import { ExternalLink, Maximize2, Minimize2 } from 'lucide-react';
+import { Language, UI_TEXT, VIRTUAL_TOUR_URL } from '../data/landmarks';
+
+interface VirtualTourProps {
+  lang: Language;
+}
+
+export function VirtualTour({ lang }: VirtualTourProps) {
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpanded(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expanded]);
+
+  return (
+    <section className="space-y-6">
+      <div className="border-b border-[#E4E0D8] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#9A6B3B]">
+            {UI_TEXT.tour.title[lang]}
+          </h1>
+          <p className="text-sm sm:text-[15px] text-[#5F6368] mt-1.5 max-w-2xl">
+            {UI_TEXT.tour.subtitle[lang]}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2F3236] bg-[#FFFFFF] border border-[#E4E0D8] hover:bg-[#F1EFEA]/60 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            {expanded ? (
+              <>
+                <Minimize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                {UI_TEXT.tour.exitFullscreen[lang]}
+              </>
+            ) : (
+              <>
+                <Maximize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                {UI_TEXT.tour.fullscreen[lang]}
+              </>
+            )}
+          </button>
+
+          <a
+            href={VIRTUAL_TOUR_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-md transition-colors whitespace-nowrap shrink-0"
+          >
+            <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
+            {UI_TEXT.tour.openExternal[lang]}
+          </a>
+        </div>
+      </div>
+
+      <div
+        className={`bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl overflow-hidden shadow-sm ${
+          expanded
+            ? 'fixed inset-3 sm:inset-6 z-50 flex flex-col shadow-2xl'
+            : ''
+        }`}
+      >
+        {expanded && (
+          <div className="px-4 py-2.5 bg-[#FAF9F6] border-b border-[#E4E0D8] flex items-center justify-between gap-4">
+            <span className="font-display text-lg font-semibold text-[#0E4D7C]">
+              {UI_TEXT.tour.title[lang]}
+            </span>
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#2F3236] hover:bg-[#E4E0D8]/60 rounded-md cursor-pointer"
+            >
+              <Minimize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+              {UI_TEXT.tour.exitFullscreen[lang]}
+            </button>
+          </div>
+        )}
+
+        <div className={expanded ? 'flex-1 w-full bg-[#2F3236]' : 'w-full h-[640px] sm:h-[680px] bg-[#2F3236]'}>
+          <iframe
+            src={VIRTUAL_TOUR_URL}
+            title={UI_TEXT.tour.title[lang]}
+            width="100%"
+            height="100%"
+            allow="fullscreen; accelerometer; gyroscope; magnetometer; vr"
+            allowFullScreen
+            loading="eager"
+            className="w-full h-full border-0 block"
+          />
+        </div>
+      </div>
+
+      <p className="text-xs text-[#5F6368] max-w-3xl leading-relaxed">
+        {UI_TEXT.tour.fallbackNote[lang]}{' '}
+        <a
+          href={VIRTUAL_TOUR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#1F7F91] font-medium underline underline-offset-2 hover:text-[#16606E]"
+        >
+          {VIRTUAL_TOUR_URL}
+        </a>
+      </p>
+    </section>
+  );
+}
