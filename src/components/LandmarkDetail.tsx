@@ -43,8 +43,10 @@ export function LandmarkDetail({
 
   return (
     <article
-      className={`bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl overflow-hidden flex flex-col ${
-        isModal ? 'max-h-[86dvh]' : ''
+      className={`bg-[#FFFFFF] overflow-hidden flex flex-col ${
+        isModal
+          ? 'max-h-[86dvh] rounded-3xl'
+          : 'rounded-2xl shadow-[0_2px_14px_rgba(14,77,124,0.07)]'
       }`}
     >
       {/* Header block with medallion + title */}
@@ -77,7 +79,7 @@ export function LandmarkDetail({
               type="button"
               onClick={onClose}
               aria-label={UI_TEXT.detail.close[lang]}
-              className="p-2 -mr-2 -mt-1 text-[#5F6368] hover:text-[#2F3236] hover:bg-[#F1EFEA] rounded-md transition-colors cursor-pointer shrink-0"
+              className="p-2 -mr-1 -mt-1 text-[#5F6368] hover:text-[#2F3236] bg-[#F1EFEA] hover:bg-[#E4E0D8] rounded-full transition-colors cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" strokeWidth={1.75} />
             </button>
@@ -88,7 +90,7 @@ export function LandmarkDetail({
           <button
             type="button"
             onClick={() => onToggleSave(landmark.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm ${
               isSaved
                 ? 'bg-[#9A6B3B] text-white hover:bg-[#7F562E]'
                 : 'bg-[#0E4D7C] text-white hover:bg-[#0A3B5F]'
@@ -106,7 +108,7 @@ export function LandmarkDetail({
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1F7F91] bg-transparent border border-[#BBD8DE] hover:bg-[#1F7F91]/8 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#1F7F91] bg-[#1F7F91]/8 hover:bg-[#1F7F91]/14 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
             {UI_TEXT.detail.directions[lang]}
@@ -115,7 +117,7 @@ export function LandmarkDetail({
           <button
             type="button"
             onClick={onOpenTour}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#5F6368] border border-[#E4E0D8] hover:text-[#2F3236] hover:bg-[#F1EFEA]/60 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#3D4146] bg-[#F1EFEA] hover:bg-[#E4E0D8] rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Compass className="w-3.5 h-3.5" strokeWidth={1.75} />
             360°
@@ -191,7 +193,7 @@ export function LandmarkDetail({
         </dl>
 
         {/* Quiet visitor tip without thick left borders */}
-        <div className="bg-[#F3F1EC] rounded-lg px-4 py-3 text-sm text-[#3D4146]">
+        <div className="bg-[#F3F1EC] rounded-2xl px-4 py-3.5 text-sm text-[#3D4146]">
           <span className="font-semibold text-[#9A6B3B]">
             {UI_TEXT.detail.tip[lang]}:{' '}
           </span>
@@ -200,11 +202,11 @@ export function LandmarkDetail({
       </div>
 
       {/* Previous / Next footer */}
-      <div className="px-4 sm:px-6 py-3 border-t border-[#E4E0D8] bg-[#FAF9F6] shrink-0 flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-3 border-t border-[#E4E0D8]/70 bg-[#FAF9F6] shrink-0 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onPrev}
-          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#2F3236] hover:bg-[#E4E0D8]/50 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2F3236] bg-[#FFFFFF] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5] rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
           {UI_TEXT.detail.prev[lang]}
@@ -212,7 +214,7 @@ export function LandmarkDetail({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#2F3236] hover:bg-[#E4E0D8]/50 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2F3236] bg-[#FFFFFF] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5] rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           {UI_TEXT.detail.next[lang]}
           <ChevronRight className="w-4 h-4" strokeWidth={1.75} />

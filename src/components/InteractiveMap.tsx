@@ -138,9 +138,9 @@ export function InteractiveMap({
     .join(' ');
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl overflow-hidden flex flex-col">
+    <div className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_14px_rgba(14,77,124,0.07)] overflow-hidden flex flex-col">
       {/* Compact toolbar */}
-      <div className="px-4 py-2.5 border-b border-[#E4E0D8] flex flex-wrap items-center justify-between gap-2 bg-[#FAF9F6]/70">
+      <div className="px-4 py-2.5 border-b border-[#E4E0D8]/70 flex flex-wrap items-center justify-between gap-2 bg-[#FAF9F6]/70">
         <p className="text-xs text-[#5F6368] hidden sm:block">
           {UI_TEXT.map.hint[lang]}
         </p>
@@ -150,10 +150,10 @@ export function InteractiveMap({
             type="button"
             onClick={() => setShowLabels((v) => !v)}
             aria-pressed={showLabels}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               showLabels
-                ? 'bg-[#0E4D7C] text-white'
-                : 'text-[#5F6368] hover:text-[#2F3236] hover:bg-[#E4E0D8]/50'
+                ? 'bg-[#0E4D7C] text-white shadow-sm'
+                : 'bg-[#FFFFFF] text-[#4A4E54] shadow-[0_1px_3px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]'
             }`}
           >
             <Tag className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -165,10 +165,10 @@ export function InteractiveMap({
               type="button"
               onClick={() => setShowRouteLine((v) => !v)}
               aria-pressed={showRouteLine}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 showRouteLine
-                  ? 'bg-[#9A6B3B] text-white'
-                  : 'text-[#5F6368] hover:text-[#2F3236] hover:bg-[#E4E0D8]/50'
+                  ? 'bg-[#9A6B3B] text-white shadow-sm'
+                  : 'bg-[#FFFFFF] text-[#4A4E54] shadow-[0_1px_3px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]'
               }`}
             >
               <RouteIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -186,12 +186,12 @@ export function InteractiveMap({
             onClick={() => applyZoom(-0.3)}
             disabled={zoom <= MIN_ZOOM}
             aria-label={UI_TEXT.map.zoomOut[lang]}
-            className="p-1.5 text-[#2F3236] hover:bg-[#E4E0D8]/60 disabled:opacity-35 rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="p-2 text-[#2F3236] bg-[#FFFFFF] shadow-[0_1px_3px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5] disabled:opacity-35 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
-            <Minus className="w-4 h-4" strokeWidth={1.75} />
+            <Minus className="w-3.5 h-3.5" strokeWidth={2} />
           </button>
 
-          <span className="text-xs font-medium text-[#5F6368] w-10 text-center tabular-nums">
+          <span className="text-xs font-semibold text-[#5F6368] w-10 text-center tabular-nums">
             {Math.round(zoom * 100)}%
           </span>
 
@@ -200,9 +200,9 @@ export function InteractiveMap({
             onClick={() => applyZoom(0.3)}
             disabled={zoom >= MAX_ZOOM}
             aria-label={UI_TEXT.map.zoomIn[lang]}
-            className="p-1.5 text-[#2F3236] hover:bg-[#E4E0D8]/60 disabled:opacity-35 rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="p-2 text-[#2F3236] bg-[#FFFFFF] shadow-[0_1px_3px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5] disabled:opacity-35 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
-            <Plus className="w-4 h-4" strokeWidth={1.75} />
+            <Plus className="w-3.5 h-3.5" strokeWidth={2} />
           </button>
 
           {zoom > 1 && (
@@ -211,9 +211,9 @@ export function InteractiveMap({
               onClick={resetView}
               aria-label={UI_TEXT.map.resetView[lang]}
               title={UI_TEXT.map.resetView[lang]}
-              className="p-1.5 text-[#0E4D7C] hover:bg-[#0E4D7C]/10 rounded-md transition-colors cursor-pointer"
+              className="p-2 text-[#0E4D7C] bg-[#0E4D7C]/10 hover:bg-[#0E4D7C]/18 rounded-full transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" strokeWidth={1.75} />
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
             </button>
           )}
         </div>
@@ -366,7 +366,7 @@ export function InteractiveMap({
 
                 {/* Hover / Always-visible crisp label tag with edge-aware alignment */}
                 <span
-                  className={`pointer-events-none absolute top-full mt-1.5 px-2.5 py-1 rounded bg-[#2F3236]/92 text-[#FAF9F6] text-[11px] font-medium whitespace-nowrap shadow-md transition-opacity duration-150 ${
+                  className={`pointer-events-none absolute top-full mt-1.5 px-3 py-1 rounded-full bg-[#2F3236]/92 text-[#FAF9F6] text-[11px] font-medium whitespace-nowrap shadow-md transition-opacity duration-150 ${
                     spot.hotspot.x < 28
                       ? 'left-0'
                       : spot.hotspot.x > 72
@@ -387,7 +387,7 @@ export function InteractiveMap({
       </div>
 
       {/* Clean horizontal index strip below the map */}
-      <div className="px-4 sm:px-5 py-4 border-t border-[#E4E0D8] bg-[#FFFFFF]">
+      <div className="px-4 sm:px-5 py-4 border-t border-[#E4E0D8]/70 bg-[#FFFFFF]">
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <h3 className="text-xs font-semibold tracking-wider uppercase text-[#5F6368]">
             {UI_TEXT.map.legendTitle[lang]} · {UI_TEXT.zones[zone][lang]}
@@ -407,12 +407,12 @@ export function InteractiveMap({
                 key={spot.id}
                 type="button"
                 onClick={() => onSelectLandmark(spot.id)}
-                className={`flex items-baseline gap-2.5 text-left py-1.5 px-2 -mx-2 rounded-md transition-colors cursor-pointer text-sm ${
+                className={`flex items-baseline gap-2.5 text-left py-2 px-3 -mx-2 rounded-full transition-colors cursor-pointer text-sm ${
                   isSelected
                     ? 'bg-[#0E4D7C]/10 text-[#0E4D7C] font-semibold'
                     : isDimmed
                       ? 'text-[#9AA0A6] hover:bg-[#F1EFEA]/50'
-                      : 'text-[#383B40] hover:bg-[#F1EFEA]/60'
+                      : 'text-[#383B40] hover:bg-[#F1EFEA]/70'
                 }`}
               >
                 <span className="tabular-nums font-serif font-semibold text-[#9A6B3B] w-5 shrink-0">

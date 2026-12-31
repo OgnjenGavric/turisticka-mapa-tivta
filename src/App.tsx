@@ -257,7 +257,7 @@ export default function App() {
                       ? 'Izbor dijela mape'
                       : 'Map panel selector'
                 }
-                className="inline-flex items-center p-1 bg-[#EFECE5] rounded-lg self-start lg:self-auto shrink-0"
+                className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full self-start lg:self-auto shrink-0"
               >
                 {(['town', 'bay'] as const).map((zone) => {
                   const isActive = activeZone === zone;
@@ -270,7 +270,7 @@ export default function App() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectZone(zone)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         isActive
                           ? 'bg-[#FFFFFF] text-[#0E4D7C] shadow-sm'
                           : 'text-[#5F6368] hover:text-[#2F3236]'
@@ -284,7 +284,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Play-Store-inspired horizontal swipeable category chips with icons */}
+            {/* Play-Store-inspired horizontal swipeable pill category chips */}
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-4 px-4 sm:mx-0 sm:px-0">
               {availableCategories.map(({ key: cat, Icon }) => {
                 const isActive = activeCategory === cat;
@@ -293,10 +293,10 @@ export default function App() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-[#0E4D7C] border-[#0E4D7C] text-white shadow-sm'
-                        : 'bg-[#FFFFFF] border-[#E4E0D8] text-[#4A4E54] hover:border-[#C2D5E3] hover:text-[#0E4D7C]'
+                        ? 'bg-[#0E4D7C] text-white shadow-sm'
+                        : 'bg-[#FFFFFF] text-[#3D4146] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]/80 hover:text-[#0E4D7C]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -360,10 +360,10 @@ export default function App() {
                       key={spot.id}
                       type="button"
                       onClick={() => handleSelectLandmark(spot.id)}
-                      className={`snap-start shrink-0 w-[230px] text-left bg-[#FFFFFF] border rounded-xl p-3 flex items-center gap-3 cursor-pointer transition-colors ${
+                      className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFFFF] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(14,77,124,0.06)] ${
                         active
-                          ? 'border-[#0E4D7C] bg-[#0E4D7C]/[0.04]'
-                          : 'border-[#E4E0D8] hover:border-[#C2D5E3]'
+                          ? 'ring-2 ring-[#0E4D7C] bg-[#0E4D7C]/[0.03]'
+                          : 'hover:bg-[#FAF9F6]'
                       }`}
                     >
                       <LandmarkMedallion
@@ -409,7 +409,7 @@ export default function App() {
                 onClick={() => setMobileSheetOpen(false)}
               >
                 <div
-                  className="sheet-panel w-full max-w-lg rounded-xl shadow-2xl"
+                  className="sheet-panel w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <LandmarkDetail

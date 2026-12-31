@@ -39,7 +39,7 @@ export function VirtualTour({ lang }: VirtualTourProps) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2F3236] bg-[#FFFFFF] border border-[#E4E0D8] hover:bg-[#F1EFEA]/60 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#2F3236] bg-[#FFFFFF] shadow-[0_1px_5px_rgba(14,77,124,0.09)] hover:bg-[#F1EFEA] rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {expanded ? (
               <>
@@ -58,7 +58,7 @@ export function VirtualTour({ lang }: VirtualTourProps) {
             href={VIRTUAL_TOUR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-sm"
           >
             <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
             {UI_TEXT.tour.openExternal[lang]}
@@ -67,21 +67,21 @@ export function VirtualTour({ lang }: VirtualTourProps) {
       </div>
 
       <div
-        className={`bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl overflow-hidden shadow-sm ${
+        className={`bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_2px_14px_rgba(14,77,124,0.08)] ${
           expanded
-            ? 'fixed inset-3 sm:inset-6 z-50 flex flex-col shadow-2xl'
+            ? 'fixed inset-3 sm:inset-6 z-[60] flex flex-col shadow-2xl rounded-3xl'
             : ''
         }`}
       >
         {expanded && (
-          <div className="px-4 py-2.5 bg-[#FAF9F6] border-b border-[#E4E0D8] flex items-center justify-between gap-4">
+          <div className="px-5 py-3 bg-[#FAF9F6] border-b border-[#E4E0D8]/70 flex items-center justify-between gap-4">
             <span className="font-display text-lg font-semibold text-[#0E4D7C]">
               {UI_TEXT.tour.title[lang]}
             </span>
             <button
               type="button"
               onClick={() => setExpanded(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#2F3236] hover:bg-[#E4E0D8]/60 rounded-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2F3236] bg-[#EFECE5] hover:bg-[#E4E0D8] rounded-full cursor-pointer"
             >
               <Minimize2 className="w-3.5 h-3.5" strokeWidth={1.75} />
               {UI_TEXT.tour.exitFullscreen[lang]}

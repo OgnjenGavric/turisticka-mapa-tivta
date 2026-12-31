@@ -54,7 +54,7 @@ export function RoutePlanner({
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#7C2D12] bg-transparent border border-[#E0C8BE] hover:bg-[#7C2D12]/5 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#7C2D12] bg-[#7C2D12]/8 hover:bg-[#7C2D12]/14 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
           >
             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
             {UI_TEXT.route.clearAll[lang]}
@@ -64,7 +64,7 @@ export function RoutePlanner({
 
       {/* Saved stops list */}
       {savedStops.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl p-8 sm:p-10 text-center max-w-2xl">
+        <div className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] p-8 sm:p-10 text-center max-w-2xl">
           <h2 className="font-display text-2xl font-semibold text-[#2F3236]">
             {UI_TEXT.route.emptyTitle[lang]}
           </h2>
@@ -73,7 +73,7 @@ export function RoutePlanner({
           </p>
         </div>
       ) : (
-        <ol className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl divide-y divide-[#E4E0D8]/80">
+        <ol className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] divide-y divide-[#E4E0D8]/60">
           {savedStops.map((stop, idx) => (
             <li
               key={stop.id}
@@ -107,7 +107,7 @@ export function RoutePlanner({
                 <button
                   type="button"
                   onClick={() => onViewOnMap(stop.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#1F7F91] hover:bg-[#1F7F91]/10 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1F7F91] bg-[#1F7F91]/8 hover:bg-[#1F7F91]/14 rounded-full transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <MapPin className="w-3.5 h-3.5" strokeWidth={1.75} />
                   {UI_TEXT.route.openInMap[lang]}
@@ -117,7 +117,7 @@ export function RoutePlanner({
                   onClick={() => onMoveStop(idx, -1)}
                   disabled={idx === 0}
                   aria-label={UI_TEXT.route.moveUp[lang]}
-                  className="p-1.5 text-[#5F6368] hover:text-[#2F3236] hover:bg-[#EFECE5] disabled:opacity-30 rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="p-2 text-[#5F6368] bg-[#F1EFEA] hover:text-[#2F3236] hover:bg-[#E4E0D8] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ArrowUp className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -126,7 +126,7 @@ export function RoutePlanner({
                   onClick={() => onMoveStop(idx, 1)}
                   disabled={idx === savedStops.length - 1}
                   aria-label={UI_TEXT.route.moveDown[lang]}
-                  className="p-1.5 text-[#5F6368] hover:text-[#2F3236] hover:bg-[#EFECE5] disabled:opacity-30 rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="p-2 text-[#5F6368] bg-[#F1EFEA] hover:text-[#2F3236] hover:bg-[#E4E0D8] disabled:opacity-30 rounded-full transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ArrowDown className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -134,7 +134,7 @@ export function RoutePlanner({
                   type="button"
                   onClick={() => onRemoveStop(stop.id)}
                   aria-label={UI_TEXT.route.remove[lang]}
-                  className="p-1.5 text-[#5F6368] hover:text-[#7C2D12] hover:bg-[#7C2D12]/10 rounded-md transition-colors cursor-pointer"
+                  className="p-2 text-[#7C2D12] bg-[#7C2D12]/8 hover:bg-[#7C2D12]/16 rounded-full transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" strokeWidth={1.75} />
                 </button>
@@ -154,7 +154,7 @@ export function RoutePlanner({
           {CURATED_ROUTES.map((route) => (
             <div
               key={route.id}
-              className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl p-5 flex flex-col justify-between gap-4"
+              className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] hover:shadow-[0_6px_20px_rgba(14,77,124,0.1)] p-5 flex flex-col justify-between gap-4 transition-shadow"
             >
               <div>
                 <p className="text-xs text-[#5F6368] tabular-nums">
@@ -172,7 +172,7 @@ export function RoutePlanner({
               <button
                 type="button"
                 onClick={() => onLoadRoute(route.stopIds)}
-                className="self-start px-4 py-2 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                className="self-start px-5 py-2.5 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-full transition-colors cursor-pointer whitespace-nowrap shadow-sm"
               >
                 {UI_TEXT.route.loadRoute[lang]}
               </button>

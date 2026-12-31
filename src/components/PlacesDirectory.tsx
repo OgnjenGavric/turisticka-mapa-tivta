@@ -90,13 +90,13 @@ export function PlacesDirectory({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           {/* Zone segmented switcher */}
-          <div className="inline-flex items-center p-1 bg-[#EFECE5] rounded-lg">
+          <div className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full">
             {(['all', 'town', 'bay'] as const).map((z) => (
               <button
                 key={z}
                 type="button"
                 onClick={() => setZoneFilter(z)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   zoneFilter === z
                     ? 'bg-[#FFFFFF] text-[#0E4D7C] shadow-sm'
                     : 'text-[#5F6368] hover:text-[#2F3236]'
@@ -114,10 +114,10 @@ export function PlacesDirectory({
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryFilter === cat
-                    ? 'bg-[#0E4D7C] border-[#0E4D7C] text-white shadow-sm'
-                    : 'bg-[#FFFFFF] border-[#E4E0D8] text-[#4A4E54] hover:border-[#C2D5E3] hover:text-[#0E4D7C]'
+                    ? 'bg-[#0E4D7C] text-white shadow-sm'
+                    : 'bg-[#FFFFFF] text-[#3D4146] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]/80 hover:text-[#0E4D7C]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -130,7 +130,7 @@ export function PlacesDirectory({
         {/* Search input */}
         <div className="relative w-full lg:w-72 shrink-0">
           <Search
-            className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#5F6368] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             strokeWidth={1.75}
           />
           <input
@@ -138,7 +138,7 @@ export function PlacesDirectory({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={UI_TEXT.places.searchPlaceholder[lang]}
-            className="w-full pl-9 pr-8 py-2 text-sm bg-[#FFFFFF] border border-[#E4E0D8] rounded-md text-[#2F3236] placeholder:text-[#7C8187] focus:outline-none focus:border-[#0E4D7C] focus:ring-1 focus:ring-[#0E4D7C]"
+            className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FFFFFF] rounded-full text-[#2F3236] placeholder:text-[#7C8187] shadow-[0_1px_6px_rgba(14,77,124,0.08)] focus:outline-none focus:ring-2 focus:ring-[#0E4D7C]/35"
           />
           {query && (
             <button
@@ -161,12 +161,12 @@ export function PlacesDirectory({
 
       {/* Results grid */}
       {filtered.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl p-10 text-center">
+        <div className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] p-10 text-center">
           <p className="text-sm text-[#5F6368]">{UI_TEXT.places.noResults[lang]}</p>
           <button
             type="button"
             onClick={clearAll}
-            className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-md transition-colors cursor-pointer"
+            className="mt-4 px-5 py-2.5 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-full transition-colors cursor-pointer shadow-sm"
           >
             {UI_TEXT.places.clearFilters[lang]}
           </button>
@@ -178,7 +178,7 @@ export function PlacesDirectory({
             return (
               <article
                 key={spot.id}
-                className="bg-[#FFFFFF] border border-[#E4E0D8] rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#C9C2B6] transition-colors"
+                className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] hover:shadow-[0_6px_20px_rgba(14,77,124,0.11)] p-5 flex flex-col justify-between gap-4 transition-shadow"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-start gap-4">
@@ -206,11 +206,11 @@ export function PlacesDirectory({
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E4E0D8]/70 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#E4E0D8]/60 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onViewOnMap(spot.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F7F91] hover:text-[#16606E] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1F7F91] bg-[#1F7F91]/8 hover:bg-[#1F7F91]/14 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <MapPin className="w-3.5 h-3.5" strokeWidth={2} />
                     {UI_TEXT.places.viewOnMap[lang]}
@@ -220,10 +220,10 @@ export function PlacesDirectory({
                     type="button"
                     onClick={() => onToggleSave(spot.id)}
                     aria-pressed={isSaved}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isSaved
-                        ? 'text-[#9A6B3B] bg-[#9A6B3B]/10 hover:bg-[#9A6B3B]/15'
-                        : 'text-[#5F6368] hover:text-[#2F3236] hover:bg-[#EFECE5]/70'
+                        ? 'text-white bg-[#9A6B3B] hover:bg-[#7F562E] shadow-sm'
+                        : 'text-[#3D4146] bg-[#F1EFEA] hover:bg-[#E4E0D8]'
                     }`}
                   >
                     <Bookmark

@@ -90,7 +90,7 @@ export function Header({
                 ? 'Izbor jezika'
                 : 'Language selector'
           }
-          className="inline-flex items-center p-0.5 bg-[#EFECE5] rounded-md shrink-0"
+          className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full shrink-0"
         >
           {LANG_OPTIONS.map((opt) => {
             const active = lang === opt.code;
@@ -101,7 +101,7 @@ export function Header({
                 onClick={() => onSelectLang(opt.code)}
                 aria-label={opt.aria}
                 aria-pressed={active}
-                className={`px-2.5 py-1.5 text-xs font-semibold tracking-wider rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
+                className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
                   active
                     ? 'bg-[#0E4D7C] text-white shadow-sm'
                     : 'text-[#5F6368] hover:text-[#2F3236]'
