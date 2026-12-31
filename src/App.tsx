@@ -339,7 +339,7 @@ export default function App() {
   }, [zoneLandmarks, activeCategory]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F3E8] text-[#2C3335]">
+    <div className="min-h-screen flex flex-col text-[#2C3335]">
       <Header
         lang={lang}
         activeTab={activeTab}

@@ -20,12 +20,40 @@
   --color-hairline: #E6DEC9;
 }
 
+:root {
+  --bg-sand: #F8F3E8;
+  --blob-a: #A9C7D1;
+  --blob-b: #D46A43;
+  --blob-size: 42%;
+  --blob-opacity: 0.24;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: var(--color-sand);
+    background-color: var(--bg-sand);
     color: var(--color-slate);
+  }
+
+  body {
+    background-color: transparent;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(65px);
+    opacity: var(--blob-opacity);
+    inset: -20%;
+    background:
+      radial-gradient(circle at 30% 40%, var(--blob-a), transparent var(--blob-size)),
+      radial-gradient(circle at 70% 60%, var(--blob-b), transparent var(--blob-size));
+    transition: opacity 0.4s ease;
+    animation: 9s ease-in-out 0s infinite alternate none running bg-drift;
+    will-change: transform;
   }
 
   h1, h2, h3, .font-display {
@@ -101,7 +129,20 @@
   animation: sheetSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes bg-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none !important;
+  }
+
   .hotspot-ring,
   * {
     scroll-behavior: auto !important;
