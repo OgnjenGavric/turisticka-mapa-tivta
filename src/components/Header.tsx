@@ -64,10 +64,10 @@ export function Header({
                 type="button"
                 onClick={() => onSelectTab(key)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm ${
+                className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-200 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm ${
                   isActive
                     ? 'text-[#165B73] font-semibold'
-                    : 'text-[#3C4446] hover:text-[#2C3335]'
+                    : 'text-[#3C4446] hover:text-[#165B73]'
                 }`}
               >
                 {label}
@@ -105,10 +105,10 @@ export function Header({
                   onClick={() => onSelectLang(opt.code)}
                   aria-label={opt.aria}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
+                  className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
                     active
                       ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
-                      : 'text-[#3C4446] hover:text-[#2C3335]'
+                      : 'text-[#3C4446] hover:text-[#165B73] hover:bg-[#FFFDF9]/65'
                   }`}
                 >
                   {opt.label}

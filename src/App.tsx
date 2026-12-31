@@ -408,10 +408,10 @@ export default function App() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectZone(zone)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         isActive
                           ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
-                          : 'text-[#3C4446] hover:text-[#2C3335]'
+                          : 'text-[#3C4446] hover:text-[#165B73] hover:bg-[#FFFDF9]/65'
                       }`}
                     >
                       <ZoneIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -432,10 +432,10 @@ export default function App() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm'
-                        : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73]'
+                        ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm hover:bg-[#435E43]'
+                        : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73] hover:shadow-[0_3px_10px_rgba(22,91,115,0.1)]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -537,10 +537,10 @@ export default function App() {
                       type="button"
                       aria-current={active ? 'true' : undefined}
                       onClick={() => handleSelectLandmark(spot.id)}
-                      className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
+                      className={`group snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all duration-200 shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
                         active
                           ? 'ring-2 ring-inset ring-[#D46A43] bg-[#FFFDF9]'
-                          : 'hover:bg-[#FFFDF9]/90'
+                          : 'hover:bg-[#EFE8D9]/55 hover:shadow-[0_6px_18px_rgba(22,91,115,0.12)] hover:-translate-y-0.5 hover:ring-1 hover:ring-inset hover:ring-[#A9C7D1]/70'
                       }`}
                     >
                       <LandmarkMedallion
@@ -550,7 +550,7 @@ export default function App() {
                         className="w-12 h-12"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#2C3335] leading-snug line-clamp-2">
+                        <p className="text-xs font-semibold text-[#2C3335] group-hover:text-[#165B73] transition-colors duration-200 leading-snug line-clamp-2">
                           <span className="text-[#735538] font-bold tabular-nums mr-1">
                             {spot.number}.
                           </span>

@@ -462,12 +462,12 @@ export function InteractiveMap({
                 key={spot.id}
                 type="button"
                 onClick={() => onSelectLandmark(spot.id)}
-                className={`flex items-center gap-2.5 text-left py-2 px-3 -mx-2 rounded-full transition-colors cursor-pointer text-sm ${
+                className={`flex items-center gap-2.5 text-left py-2 px-3 -mx-2 rounded-full transition-all duration-200 cursor-pointer text-sm ${
                   isSelected
                     ? 'bg-[#A9C7D1]/30 text-[#165B73] font-semibold'
                     : isFilteredMatch
                       ? 'bg-[#4D6A4D]/14 text-[#2C3335] font-semibold ring-1 ring-inset ring-[#4D6A4D]/35 hover:bg-[#4D6A4D]/22'
-                      : 'text-[#2C3335] hover:bg-[#EFE8D9]/70'
+                      : 'text-[#2C3335] hover:bg-[#A9C7D1]/20 hover:text-[#165B73]'
                 }`}
               >
                 <span

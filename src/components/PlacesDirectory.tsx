@@ -98,10 +98,10 @@ export function PlacesDirectory({
                 type="button"
                 aria-pressed={zoneFilter === z}
                 onClick={() => setZoneFilter(z)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                   zoneFilter === z
                     ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
-                    : 'text-[#3C4446] hover:text-[#2C3335]'
+                    : 'text-[#3C4446] hover:text-[#165B73] hover:bg-[#FFFDF9]/65'
                 }`}
               >
                 {UI_TEXT.zones[z][lang]}
@@ -117,10 +117,10 @@ export function PlacesDirectory({
                 type="button"
                 aria-pressed={categoryFilter === cat}
                 onClick={() => setCategoryFilter(cat)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryFilter === cat
-                    ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73]'
+                    ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm hover:bg-[#435E43]'
+                    : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73] hover:shadow-[0_3px_10px_rgba(22,91,115,0.1)]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -181,7 +181,7 @@ export function PlacesDirectory({
             return (
               <article
                 key={spot.id}
-                className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_6px_22px_rgba(44,51,53,0.12)] p-5 flex flex-col justify-between gap-4 transition-shadow"
+                className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_8px_24px_rgba(22,91,115,0.12)] hover:-translate-y-0.5 p-5 flex flex-col justify-between gap-4 transition-all duration-200"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-start gap-4">

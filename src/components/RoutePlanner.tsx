@@ -156,7 +156,7 @@ export function RoutePlanner({
           {CURATED_ROUTES.map((route) => (
             <div
               key={route.id}
-              className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_6px_22px_rgba(44,51,53,0.12)] p-5 flex flex-col justify-between gap-4 transition-shadow"
+              className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_8px_24px_rgba(22,91,115,0.12)] hover:-translate-y-0.5 p-5 flex flex-col justify-between gap-4 transition-all duration-200"
             >
               <div>
                 <p className="text-xs text-[#735538] font-medium tabular-nums">
