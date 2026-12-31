@@ -355,7 +355,7 @@ export default function App() {
 
       <main
         ref={mainRef}
-        className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-24 md:pb-8"
+        className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10"
       >
         {activeTab === 'map' && (
           <div className="space-y-4 sm:space-y-5">
@@ -407,7 +407,7 @@ export default function App() {
             </div>
 
             {/* Play-Store-inspired horizontal swipeable pill category chips */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 -my-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 scroll-px-4 -mx-4 px-4 sm:mx-0 sm:px-0">
               {availableCategories.map(({ key: cat, Icon }) => {
                 const isActive = activeCategory === cat;
                 return (

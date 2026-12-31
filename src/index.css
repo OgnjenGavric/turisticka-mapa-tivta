@@ -22,10 +22,10 @@
 
 :root {
   --bg-sand: #F8F3E8;
-  --blob-a: #A9C7D1;
+  --blob-a: #165B73;
   --blob-b: #D46A43;
-  --blob-size: 42%;
-  --blob-opacity: 0.24;
+  --blob-size: 46%;
+  --blob-opacity: 0.28;
 }
 
 @layer base {
@@ -38,6 +38,8 @@
 
   body {
     background-color: transparent;
+    position: relative;
+    isolation: isolate;
   }
 
   body::before {
@@ -49,8 +51,8 @@
     opacity: var(--blob-opacity);
     inset: -20%;
     background:
-      radial-gradient(circle at 30% 40%, var(--blob-a), transparent var(--blob-size)),
-      radial-gradient(circle at 70% 60%, var(--blob-b), transparent var(--blob-size));
+      radial-gradient(circle at 18% 24%, var(--blob-a), transparent var(--blob-size)),
+      radial-gradient(circle at 82% 76%, var(--blob-b), transparent var(--blob-size));
     transition: opacity 0.4s ease;
     animation: 9s ease-in-out 0s infinite alternate none running bg-drift;
     will-change: transform;
