@@ -8,6 +8,7 @@ interface HeaderProps {
   savedCount: number;
   onSelectTab: (tab: ActiveTab) => void;
   onSelectLang: (lang: Language) => void;
+  onResetHome?: () => void;
 }
 
 const NAV_ITEMS: { key: ActiveTab }[] = [
@@ -29,18 +30,26 @@ export function Header({
   savedCount,
   onSelectTab,
   onSelectLang,
+  onResetHome,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#F8F3E8] border-b border-[#A9C7D1]/55">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 sm:gap-8">
-        <button
-          type="button"
-          onClick={() => onSelectTab('map')}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            if (onResetHome) {
+              onResetHome();
+            } else {
+              onSelectTab('map');
+            }
+          }}
           aria-label={UI_TEXT.brand}
           className="flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm py-1"
         >
           <TivatLogo className="h-7 sm:h-8 md:h-9 w-auto" color="#165B73" />
-        </button>
+        </a>
 
         <nav
           aria-label={

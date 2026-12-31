@@ -262,6 +262,18 @@ export default function App() {
     setHasExplicitSelection(false);
   };
 
+  const handleResetHome = () => {
+    clearOpenTimer();
+    setActiveTab('map');
+    setActiveZone('town');
+    setActiveCategory('all');
+    setSelectedId('town-4');
+    setMarkerHighlightActive(false);
+    setHasExplicitSelection(false);
+    setMobileSheetOpen(false);
+    scrollToTop();
+  };
+
   const handleSelectZone = (zone: MapZone) => {
     clearOpenTimer();
     setActiveZone(zone);
@@ -367,6 +379,7 @@ export default function App() {
           scrollToTop();
         }}
         onSelectLang={setLang}
+        onResetHome={handleResetHome}
       />
 
       <main
