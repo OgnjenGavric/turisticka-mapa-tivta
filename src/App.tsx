@@ -66,6 +66,18 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string>('town-4'); // Porto Montenegro default focal point
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const openTimerRef = useRef<number | null>(null);
+
+  const clearOpenTimer = () => {
+    if (openTimerRef.current !== null) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearOpenTimer();
+  }, []);
 
   const scrollToTop = () => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -127,6 +139,7 @@ export default function App() {
   );
 
   const handleSelectZone = (zone: MapZone) => {
+    clearOpenTimer();
     setActiveZone(zone);
     setActiveCategory('all');
     const first = LANDMARKS.find((l) => l.zone === zone && l.number === (zone === 'town' ? 4 : 7));
@@ -135,9 +148,13 @@ export default function App() {
   };
 
   const handleSelectLandmark = (id: string) => {
+    clearOpenTimer();
     setSelectedId(id);
     if (window.innerWidth < 1024) {
-      setMobileSheetOpen(true);
+      openTimerRef.current = window.setTimeout(() => {
+        openTimerRef.current = null;
+        setMobileSheetOpen(true);
+      }, 380);
     }
   };
 
@@ -206,6 +223,7 @@ export default function App() {
         activeTab={activeTab}
         savedCount={savedIds.length}
         onSelectTab={(tab) => {
+          clearOpenTimer();
           setActiveTab(tab);
           setMobileSheetOpen(false);
           scrollToTop();
@@ -387,11 +405,11 @@ export default function App() {
                 role="dialog"
                 aria-modal="true"
                 aria-label={selectedLandmark.name[lang]}
-                className="lg:hidden fixed inset-0 z-[60] bg-[#2F3236]/55 flex items-end justify-center p-2 sm:p-4"
+                className="sheet-backdrop lg:hidden fixed inset-0 z-[60] bg-[#2F3236]/55 flex items-end justify-center p-2 sm:p-4"
                 onClick={() => setMobileSheetOpen(false)}
               >
                 <div
-                  className="w-full max-w-lg rounded-xl shadow-2xl"
+                  className="sheet-panel w-full max-w-lg rounded-xl shadow-2xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <LandmarkDetail
@@ -475,6 +493,7 @@ export default function App() {
         activeTab={activeTab}
         savedCount={savedIds.length}
         onSelectTab={(tab) => {
+          clearOpenTimer();
           setActiveTab(tab);
           setMobileSheetOpen(false);
           scrollToTop();
