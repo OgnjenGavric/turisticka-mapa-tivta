@@ -4,6 +4,7 @@ import {
   Building2,
   Landmark as LandmarkIcon,
   LayoutGrid,
+  MapPin,
   Sailboat,
   Trees,
   Waves,
@@ -219,6 +220,21 @@ export default function App() {
       LANDMARKS[0],
     [selectedId, zoneLandmarks],
   );
+
+  const { prevLandmark, nextLandmark } = useMemo(() => {
+    if (zoneLandmarks.length === 0) {
+      return { prevLandmark: undefined, nextLandmark: undefined };
+    }
+    const idx = zoneLandmarks.findIndex((l) => l.id === selectedLandmark.id);
+    const currentIdx = idx === -1 ? 0 : idx;
+    return {
+      prevLandmark:
+        zoneLandmarks[
+          (currentIdx - 1 + zoneLandmarks.length) % zoneLandmarks.length
+        ],
+      nextLandmark: zoneLandmarks[(currentIdx + 1) % zoneLandmarks.length],
+    };
+  }, [zoneLandmarks, selectedLandmark.id]);
 
   useEffect(() => {
     const activePlaceId =
@@ -445,16 +461,49 @@ export default function App() {
 
               {/* Sticky detail column on desktop */}
               <div className="hidden lg:block lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 min-w-0">
-                <LandmarkDetail
-                  landmark={selectedLandmark}
-                  lang={lang}
-                  isSaved={savedIds.includes(selectedLandmark.id)}
-                  onToggleSave={handleToggleSave}
-                  onPrev={() => handleCycleLandmark(-1)}
-                  onNext={() => handleCycleLandmark(1)}
-                  onOpenTour={() => setActiveTab('tour')}
-                  headingRef={detailHeadingRef}
-                />
+                {hasExplicitSelection && markerHighlightActive ? (
+                  <LandmarkDetail
+                    landmark={selectedLandmark}
+                    lang={lang}
+                    isSaved={savedIds.includes(selectedLandmark.id)}
+                    onToggleSave={handleToggleSave}
+                    onPrev={() => handleCycleLandmark(-1)}
+                    onNext={() => handleCycleLandmark(1)}
+                    prevLandmark={prevLandmark}
+                    nextLandmark={nextLandmark}
+                    onOpenTour={() => setActiveTab('tour')}
+                    headingRef={detailHeadingRef}
+                  />
+                ) : (
+                  <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)] p-6 space-y-5">
+                    <div className="w-11 h-11 rounded-full bg-[#A9C7D1]/30 text-[#165B73] flex items-center justify-center">
+                      <MapPin className="w-5 h-5" strokeWidth={1.85} />
+                    </div>
+                    <div>
+                      <h2 className="font-display text-xl font-bold text-[#165B73] leading-snug">
+                        {UI_TEXT.map.emptySelectTitle[lang]}
+                      </h2>
+                      <p className="text-sm text-[#3C4446] leading-relaxed mt-2">
+                        {UI_TEXT.map.emptySelectDesc[lang]}
+                      </p>
+                    </div>
+                    <div className="pt-2 border-t border-[#A9C7D1]/35 flex flex-wrap gap-2">
+                      {zoneLandmarks.slice(0, 4).map((spot) => (
+                        <button
+                          key={spot.id}
+                          type="button"
+                          onClick={() => handleSelectLandmark(spot.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#2C3335] bg-[#EFE8D9] hover:bg-[#A9C7D1]/35 hover:text-[#165B73] rounded-full transition-colors cursor-pointer"
+                        >
+                          <span className="font-semibold text-[#735538] tabular-nums">
+                            {spot.number}.
+                          </span>
+                          <span>{spot.name[lang]}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -512,19 +561,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Inline detail card on mobile when sheet is closed so info is always reachable */}
-            <div className="lg:hidden">
-              <LandmarkDetail
-                landmark={selectedLandmark}
-                lang={lang}
-                isSaved={savedIds.includes(selectedLandmark.id)}
-                onToggleSave={handleToggleSave}
-                onPrev={() => handleCycleLandmark(-1)}
-                onNext={() => handleCycleLandmark(1)}
-                onOpenTour={() => setActiveTab('tour')}
-              />
-            </div>
-
             {/* Mobile slide-over modal triggered when tapping a map marker */}
             {mobileSheetOpen && (
               <div
@@ -545,6 +581,8 @@ export default function App() {
                     onToggleSave={handleToggleSave}
                     onPrev={() => handleCycleLandmark(-1)}
                     onNext={() => handleCycleLandmark(1)}
+                    prevLandmark={prevLandmark}
+                    nextLandmark={nextLandmark}
                     onOpenTour={() => {
                       setMobileSheetOpen(false);
                       setActiveTab('tour');

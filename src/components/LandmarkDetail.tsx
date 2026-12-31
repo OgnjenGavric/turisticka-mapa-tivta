@@ -25,6 +25,8 @@ interface LandmarkDetailProps {
   onToggleSave: (id: string) => void;
   onPrev: () => void;
   onNext: () => void;
+  prevLandmark?: Landmark;
+  nextLandmark?: Landmark;
   onOpenTour: () => void;
   onClose?: () => void;
   showClose?: boolean;
@@ -45,6 +47,8 @@ export function LandmarkDetail({
   onToggleSave,
   onPrev,
   onNext,
+  prevLandmark,
+  nextLandmark,
   onOpenTour,
   onClose,
   showClose = false,
@@ -297,22 +301,60 @@ export function LandmarkDetail({
       </div>
 
       {/* Previous / Next footer */}
-      <div className="px-4 sm:px-6 py-3 border-t border-[#A9C7D1]/40 bg-[#F8F3E8]/80 shrink-0 flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-3 border-t border-[#A9C7D1]/40 bg-[#F8F3E8]/80 shrink-0 flex items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onPrev}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          title={
+            prevLandmark
+              ? `${prevLandmark.number}. ${prevLandmark.name[lang]}`
+              : UI_TEXT.detail.prev[lang]
+          }
+          aria-label={
+            prevLandmark
+              ? `${UI_TEXT.detail.prev[lang]}: ${prevLandmark.number}. ${prevLandmark.name[lang]}`
+              : UI_TEXT.detail.prev[lang]
+          }
+          className="min-w-0 flex-1 inline-flex items-center justify-start gap-1.5 px-3 py-2 text-xs font-semibold text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] rounded-full transition-colors cursor-pointer"
         >
-          <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
-          {UI_TEXT.detail.prev[lang]}
+          <ChevronLeft className="w-4 h-4 shrink-0 text-[#165B73]" strokeWidth={1.9} />
+          {prevLandmark ? (
+            <span className="truncate">
+              <span className="text-[#735538] tabular-nums mr-1">
+                {prevLandmark.number}.
+              </span>
+              {prevLandmark.name[lang]}
+            </span>
+          ) : (
+            <span className="truncate">{UI_TEXT.detail.prev[lang]}</span>
+          )}
         </button>
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          title={
+            nextLandmark
+              ? `${nextLandmark.number}. ${nextLandmark.name[lang]}`
+              : UI_TEXT.detail.next[lang]
+          }
+          aria-label={
+            nextLandmark
+              ? `${UI_TEXT.detail.next[lang]}: ${nextLandmark.number}. ${nextLandmark.name[lang]}`
+              : UI_TEXT.detail.next[lang]
+          }
+          className="min-w-0 flex-1 inline-flex items-center justify-end gap-1.5 px-3 py-2 text-xs font-semibold text-[#2C3335] bg-[#FFFDF9] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] rounded-full transition-colors cursor-pointer"
         >
-          {UI_TEXT.detail.next[lang]}
-          <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
+          {nextLandmark ? (
+            <span className="truncate">
+              <span className="text-[#735538] tabular-nums mr-1">
+                {nextLandmark.number}.
+              </span>
+              {nextLandmark.name[lang]}
+            </span>
+          ) : (
+            <span className="truncate">{UI_TEXT.detail.next[lang]}</span>
+          )}
+          <ChevronRight className="w-4 h-4 shrink-0 text-[#165B73]" strokeWidth={1.9} />
         </button>
       </div>
     </article>
