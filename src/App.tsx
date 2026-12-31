@@ -83,6 +83,9 @@ export default function App() {
       window.innerWidth < 1024,
   );
   const [markerHighlightActive, setMarkerHighlightActive] = useState<boolean>(true);
+  const [hasExplicitSelection, setHasExplicitSelection] = useState<boolean>(
+    initialLink.hasExplicitPlace,
+  );
   const mainRef = useRef<HTMLElement>(null);
   const openTimerRef = useRef<number | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -136,6 +139,7 @@ export default function App() {
         if (e.key === 'Escape') {
           setMobileSheetOpen(false);
           setMarkerHighlightActive(false);
+          setHasExplicitSelection(false);
         }
       };
       const onResize = () => {
@@ -184,6 +188,7 @@ export default function App() {
       if (next.tab) setActiveTab(next.tab);
       if (next.zone) setActiveZone(next.zone);
       if (next.landmarkId) setSelectedId(next.landmarkId);
+      setHasExplicitSelection(next.hasExplicitPlace);
       setMarkerHighlightActive(true);
       setActiveCategory('all');
       if (next.hasExplicitPlace && window.innerWidth < 1024) {
@@ -214,17 +219,29 @@ export default function App() {
   );
 
   useEffect(() => {
-    syncUrlWithState(activeTab, activeZone, selectedLandmark.id, lang);
+    const activePlaceId =
+      activeTab === 'map' && hasExplicitSelection && markerHighlightActive
+        ? selectedLandmark.id
+        : null;
+    syncUrlWithState(activeTab, activeZone, activePlaceId, lang);
     syncDocumentSeo(
-      activeTab === 'map' ? selectedLandmark : null,
+      activePlaceId ? selectedLandmark : null,
       lang,
       activeTab,
     );
-  }, [activeTab, activeZone, selectedLandmark, lang]);
+  }, [
+    activeTab,
+    activeZone,
+    selectedLandmark,
+    hasExplicitSelection,
+    markerHighlightActive,
+    lang,
+  ]);
 
   const closeMobileSheet = () => {
     setMobileSheetOpen(false);
     setMarkerHighlightActive(false);
+    setHasExplicitSelection(false);
   };
 
   const handleSelectZone = (zone: MapZone) => {
@@ -232,6 +249,7 @@ export default function App() {
     setActiveZone(zone);
     setActiveCategory('all');
     setMarkerHighlightActive(true);
+    setHasExplicitSelection(false);
     const first = LANDMARKS.find((l) => l.zone === zone && l.number === (zone === 'town' ? 4 : 7));
     if (first) setSelectedId(first.id);
     setMobileSheetOpen(false);
@@ -244,6 +262,7 @@ export default function App() {
     }
     setSelectedId(id);
     setMarkerHighlightActive(true);
+    setHasExplicitSelection(true);
     if (window.innerWidth < 1024) {
       openTimerRef.current = window.setTimeout(() => {
         openTimerRef.current = null;
@@ -266,6 +285,7 @@ export default function App() {
         : (idx + direction + zoneLandmarks.length) % zoneLandmarks.length;
     setSelectedId(zoneLandmarks[nextIdx].id);
     setMarkerHighlightActive(true);
+    setHasExplicitSelection(true);
   };
 
   const handleViewOnMap = (id: string) => {
@@ -276,6 +296,7 @@ export default function App() {
     setActiveCategory('all');
     setSelectedId(target.id);
     setMarkerHighlightActive(true);
+    setHasExplicitSelection(true);
     setActiveTab('map');
     setMobileSheetOpen(window.innerWidth < 1024);
     scrollToTop();
@@ -298,6 +319,7 @@ export default function App() {
       setActiveZone(first.zone);
       setSelectedId(first.id);
       setMarkerHighlightActive(true);
+      setHasExplicitSelection(true);
     }
     setActiveTab('map');
     scrollToTop();

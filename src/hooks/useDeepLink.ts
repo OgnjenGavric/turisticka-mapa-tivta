@@ -59,15 +59,19 @@ export function parseInitialDeepLink(): DeepLinkState {
 export function syncUrlWithState(
   activeTab: ActiveTab,
   activeZone: MapZone,
-  selectedId: string,
+  selectedId: string | null,
   lang: Language,
 ) {
   if (typeof window === 'undefined') return;
 
   const params = new URLSearchParams();
   if (activeTab === 'map') {
-    params.set('zone', activeZone);
-    params.set('place', getLandmarkSlug(selectedId));
+    if (selectedId) {
+      params.set('zone', activeZone);
+      params.set('place', getLandmarkSlug(selectedId));
+    } else if (activeZone === 'bay') {
+      params.set('zone', activeZone);
+    }
   } else {
     params.set('tab', activeTab);
   }
@@ -75,10 +79,11 @@ export function syncUrlWithState(
     params.set('lang', lang);
   }
 
-  const nextQuery = `?${params.toString()}`;
+  const query = params.toString();
+  const nextSuffix = query ? `?${query}` : '';
   const current = `${window.location.search}${window.location.hash}`;
-  if (current !== nextQuery) {
-    const nextUrl = `${window.location.pathname}${nextQuery}`;
+  if (current !== nextSuffix) {
+    const nextUrl = `${window.location.pathname}${nextSuffix}`;
     window.history.replaceState(null, '', nextUrl);
   }
 }
