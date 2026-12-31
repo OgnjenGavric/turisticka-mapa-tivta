@@ -3,23 +3,29 @@
 @theme {
   --font-serif: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
-  --color-paper: #FAF9F6;
-  --color-card: #FFFFFF;
-  --color-hairline: #E4E0D8;
-  --color-ink: #2F3236;
-  --color-muted: #5F6368;
-  --color-lapis: #0E4D7C;
-  --color-lapis-hover: #0A3B5F;
-  --color-sea: #1F7F91;
-  --color-bronze: #9A6B3B;
+  --color-sand: #F8F3E8;
+  --color-sand-deep: #EFE8D9;
+  --color-pearl: #FFFDF9;
+  --color-teal: #165B73;
+  --color-teal-hover: #104558;
+  --color-terracotta: #D46A43;
+  --color-terracotta-deep: #B8512D;
+  --color-terracotta-hover: #9D4323;
+  --color-olive: #4D6A4D;
+  --color-ochre: #D9A04B;
+  --color-slate: #2C3335;
+  --color-slate-muted: #596164;
+  --color-breeze: #A9C7D1;
+  --color-stone: #8C6A48;
+  --color-hairline: #E6DEC9;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-sand);
+    color: var(--color-slate);
   }
 
   h1, h2, h3, .font-display {
@@ -28,14 +34,14 @@
   }
 
   button, a {
-    outline-color: var(--color-lapis);
+    outline-color: var(--color-teal);
   }
 }
 
 .map-canvas-surface {
-  background-color: #EFECE5;
+  background-color: #EFE8D9;
   background-image:
-    radial-gradient(rgba(14, 77, 124, 0.06) 1px, transparent 1px);
+    radial-gradient(rgba(22, 91, 115, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 

@@ -9,7 +9,7 @@ interface TivatLogoProps {
  */
 export function TivatLogo({
   className = 'h-8 sm:h-9 w-auto',
-  color = '#0E4D7C',
+  color = '#165B73',
 }: TivatLogoProps) {
   return (
     <svg

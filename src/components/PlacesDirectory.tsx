@@ -74,14 +74,14 @@ export function PlacesDirectory({
 
   return (
     <section className="space-y-6">
-      <div className="border-b border-[#E4E0D8] pb-5">
-        <p className="text-xs tracking-widest uppercase text-[#9A6B3B] font-medium">
+      <div className="border-b border-[#A9C7D1]/50 pb-5">
+        <p className="text-xs tracking-widest uppercase text-[#8C6A48] font-semibold">
           {UI_TEXT.places.countLabel(filtered.length, lang)}
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#9A6B3B] mt-1">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73] mt-1">
           {UI_TEXT.places.title[lang]}
         </h1>
-        <p className="text-sm sm:text-[15px] text-[#5F6368] mt-1.5 max-w-2xl">
+        <p className="text-sm sm:text-[15px] text-[#596164] mt-1.5 max-w-2xl">
           {UI_TEXT.places.subtitle[lang]}
         </p>
       </div>
@@ -90,7 +90,7 @@ export function PlacesDirectory({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           {/* Zone segmented switcher */}
-          <div className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full">
+          <div className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full">
             {(['all', 'town', 'bay'] as const).map((z) => (
               <button
                 key={z}
@@ -98,8 +98,8 @@ export function PlacesDirectory({
                 onClick={() => setZoneFilter(z)}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   zoneFilter === z
-                    ? 'bg-[#FFFFFF] text-[#0E4D7C] shadow-sm'
-                    : 'text-[#5F6368] hover:text-[#2F3236]'
+                    ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
+                    : 'text-[#596164] hover:text-[#2C3335]'
                 }`}
               >
                 {UI_TEXT.zones[z][lang]}
@@ -116,8 +116,8 @@ export function PlacesDirectory({
                 onClick={() => setCategoryFilter(cat)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryFilter === cat
-                    ? 'bg-[#0E4D7C] text-white shadow-sm'
-                    : 'bg-[#FFFFFF] text-[#3D4146] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]/80 hover:text-[#0E4D7C]'
+                    ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm'
+                    : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -130,7 +130,7 @@ export function PlacesDirectory({
         {/* Search input */}
         <div className="relative w-full lg:w-72 shrink-0">
           <Search
-            className="w-4 h-4 text-[#5F6368] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-[#596164] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             strokeWidth={1.75}
           />
           <input
@@ -138,7 +138,7 @@ export function PlacesDirectory({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={UI_TEXT.places.searchPlaceholder[lang]}
-            className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FFFFFF] rounded-full text-[#2F3236] placeholder:text-[#7C8187] shadow-[0_1px_6px_rgba(14,77,124,0.08)] focus:outline-none focus:ring-2 focus:ring-[#0E4D7C]/35"
+            className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FFFDF9] rounded-full text-[#2C3335] placeholder:text-[#7A8285] shadow-[0_1px_6px_rgba(44,51,53,0.08)] focus:outline-none focus:ring-2 focus:ring-[#165B73]/35"
           />
           {query && (
             <button
@@ -151,7 +151,7 @@ export function PlacesDirectory({
                     ? 'Obriši pretragu'
                     : 'Clear search'
               }
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5F6368] hover:text-[#2F3236] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#596164] hover:text-[#2C3335] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -161,12 +161,12 @@ export function PlacesDirectory({
 
       {/* Results grid */}
       {filtered.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] p-10 text-center">
-          <p className="text-sm text-[#5F6368]">{UI_TEXT.places.noResults[lang]}</p>
+        <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_12px_rgba(44,51,53,0.07)] p-10 text-center">
+          <p className="text-sm text-[#596164]">{UI_TEXT.places.noResults[lang]}</p>
           <button
             type="button"
             onClick={clearAll}
-            className="mt-4 px-5 py-2.5 text-xs font-semibold text-white bg-[#0E4D7C] hover:bg-[#0A3B5F] rounded-full transition-colors cursor-pointer shadow-sm"
+            className="mt-4 px-5 py-2.5 text-xs font-semibold text-[#FFFDF9] bg-[#B8512D] hover:bg-[#9D4323] rounded-full transition-colors cursor-pointer shadow-sm"
           >
             {UI_TEXT.places.clearFilters[lang]}
           </button>
@@ -178,7 +178,7 @@ export function PlacesDirectory({
             return (
               <article
                 key={spot.id}
-                className="bg-[#FFFFFF] rounded-2xl shadow-[0_2px_12px_rgba(14,77,124,0.06)] hover:shadow-[0_6px_20px_rgba(14,77,124,0.11)] p-5 flex flex-col justify-between gap-4 transition-shadow"
+                className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_6px_22px_rgba(44,51,53,0.12)] p-5 flex flex-col justify-between gap-4 transition-shadow"
               >
                 <div className="space-y-3.5">
                   <div className="flex items-start gap-4">
@@ -189,28 +189,30 @@ export function PlacesDirectory({
                       className="w-16 h-16"
                     />
                     <div className="min-w-0">
-                      <div className="text-xs text-[#5F6368] tabular-nums flex flex-wrap items-center gap-x-1.5">
+                      <div className="text-xs text-[#596164] tabular-nums flex flex-wrap items-center gap-x-1.5">
                         <span>{String(spot.number).padStart(2, '0')}</span>
                         <span aria-hidden="true">·</span>
                         <span>{UI_TEXT.zones[spot.zone][lang]}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{UI_TEXT.categories[spot.category][lang]}</span>
+                        <span className="font-medium text-[#8C6A48]">
+                          {UI_TEXT.categories[spot.category][lang]}
+                        </span>
                       </div>
-                      <h2 className="font-display text-xl font-semibold text-[#2F3236] leading-snug mt-0.5">
+                      <h2 className="font-display text-lg font-bold text-[#165B73] leading-snug mt-0.5">
                         {spot.name[lang]}
                       </h2>
                     </div>
                   </div>
-                  <p className="text-sm text-[#4A4E54] leading-relaxed">
+                  <p className="text-sm text-[#2C3335]/85 leading-relaxed">
                     {spot.shortDesc[lang]}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E4E0D8]/60 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#A9C7D1]/35 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onViewOnMap(spot.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#1F7F91] bg-[#1F7F91]/8 hover:bg-[#1F7F91]/14 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#165B73] bg-[#A9C7D1]/30 hover:bg-[#A9C7D1]/48 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <MapPin className="w-3.5 h-3.5" strokeWidth={2} />
                     {UI_TEXT.places.viewOnMap[lang]}
@@ -222,8 +224,8 @@ export function PlacesDirectory({
                     aria-pressed={isSaved}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isSaved
-                        ? 'text-white bg-[#9A6B3B] hover:bg-[#7F562E] shadow-sm'
-                        : 'text-[#3D4146] bg-[#F1EFEA] hover:bg-[#E4E0D8]'
+                        ? 'text-[#2C3335] bg-[#D9A04B] hover:bg-[#C9903C] shadow-sm'
+                        : 'text-[#2C3335] bg-[#EFE8D9] hover:bg-[#E6DEC9]'
                     }`}
                   >
                     <Bookmark

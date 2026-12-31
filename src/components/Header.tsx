@@ -30,7 +30,7 @@ export function Header({
   onSelectLang,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F6] border-b border-[#E4E0D8]">
+    <header className="sticky top-0 z-40 bg-[#F8F3E8] border-b border-[#A9C7D1]/55">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 sm:gap-8">
         <button
           type="button"
@@ -38,7 +38,7 @@ export function Header({
           aria-label={UI_TEXT.brand}
           className="flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm py-1"
         >
-          <TivatLogo className="h-7 sm:h-8 md:h-9 w-auto" color="#0E4D7C" />
+          <TivatLogo className="h-7 sm:h-8 md:h-9 w-auto" color="#165B73" />
         </button>
 
         <nav
@@ -65,15 +65,15 @@ export function Header({
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm ${
                   isActive
-                    ? 'text-[#0E4D7C]'
-                    : 'text-[#5F6368] hover:text-[#2F3236]'
+                    ? 'text-[#165B73] font-semibold'
+                    : 'text-[#596164] hover:text-[#2C3335]'
                 }`}
               >
                 {label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[#0E4D7C]"
+                    className="absolute inset-x-0 -bottom-[1px] h-[2.5px] rounded-full bg-[#D46A43]"
                   />
                 )}
               </button>
@@ -90,7 +90,7 @@ export function Header({
                 ? 'Izbor jezika'
                 : 'Language selector'
           }
-          className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full shrink-0"
+          className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full shrink-0"
         >
           {LANG_OPTIONS.map((opt) => {
             const active = lang === opt.code;
@@ -103,8 +103,8 @@ export function Header({
                 aria-pressed={active}
                 className={`px-3 py-1.5 text-xs font-semibold tracking-wider rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 ${
                   active
-                    ? 'bg-[#0E4D7C] text-white shadow-sm'
-                    : 'text-[#5F6368] hover:text-[#2F3236]'
+                    ? 'bg-[#165B73] text-[#FFFDF9] shadow-sm'
+                    : 'text-[#596164] hover:text-[#2C3335]'
                 }`}
               >
                 {opt.label}

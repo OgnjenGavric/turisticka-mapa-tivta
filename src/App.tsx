@@ -217,7 +217,7 @@ export default function App() {
   }, [zoneLandmarks, activeCategory]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#2F3236]">
+    <div className="min-h-screen flex flex-col bg-[#F8F3E8] text-[#2C3335]">
       <Header
         lang={lang}
         activeTab={activeTab}
@@ -238,12 +238,12 @@ export default function App() {
         {activeTab === 'map' && (
           <div className="space-y-4 sm:space-y-5">
             {/* Clean, compact title + map switcher */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E4E0D8] pb-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#A9C7D1]/50 pb-4">
               <div>
-                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#9A6B3B]">
+                <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-[#165B73]">
                   {UI_TEXT.hero.title[lang]}
                 </h1>
-                <p className="text-sm text-[#5F6368] mt-1 max-w-2xl">
+                <p className="text-sm text-[#596164] mt-1 max-w-2xl">
                   {UI_TEXT.hero.subtitle[lang]}
                 </p>
               </div>
@@ -257,7 +257,7 @@ export default function App() {
                       ? 'Izbor dijela mape'
                       : 'Map panel selector'
                 }
-                className="inline-flex items-center p-1 bg-[#EFECE5] rounded-full self-start lg:self-auto shrink-0"
+                className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full self-start lg:self-auto shrink-0"
               >
                 {(['town', 'bay'] as const).map((zone) => {
                   const isActive = activeZone === zone;
@@ -272,8 +272,8 @@ export default function App() {
                       onClick={() => handleSelectZone(zone)}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         isActive
-                          ? 'bg-[#FFFFFF] text-[#0E4D7C] shadow-sm'
-                          : 'text-[#5F6368] hover:text-[#2F3236]'
+                          ? 'bg-[#FFFDF9] text-[#165B73] shadow-sm'
+                          : 'text-[#596164] hover:text-[#2C3335]'
                       }`}
                     >
                       <ZoneIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -295,8 +295,8 @@ export default function App() {
                     onClick={() => setActiveCategory(cat)}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-[#0E4D7C] text-white shadow-sm'
-                        : 'bg-[#FFFFFF] text-[#3D4146] shadow-[0_1px_4px_rgba(14,77,124,0.08)] hover:bg-[#EFECE5]/80 hover:text-[#0E4D7C]'
+                        ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm'
+                        : 'bg-[#FFFDF9] text-[#2C3335] shadow-[0_1px_4px_rgba(44,51,53,0.08)] hover:bg-[#EFE8D9] hover:text-[#165B73]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} />
@@ -337,7 +337,7 @@ export default function App() {
             {/* Quick horizontal browse strip on mobile/tablet (Play-Store-inspired) */}
             <div className="lg:hidden space-y-2.5 pt-1">
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#2F3236]">
+                <h2 className="text-sm font-semibold text-[#2C3335]">
                   {lang === 'ru'
                     ? 'Быстрый обзор'
                     : lang === 'cg'
@@ -347,7 +347,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('places')}
-                  className="text-xs font-semibold text-[#1F7F91] cursor-pointer"
+                  className="text-xs font-semibold text-[#165B73] hover:text-[#104558] cursor-pointer"
                 >
                   {lang === 'ru' ? 'Все места' : lang === 'cg' ? 'Sve lokacije' : 'See all'}
                 </button>
@@ -360,10 +360,10 @@ export default function App() {
                       key={spot.id}
                       type="button"
                       onClick={() => handleSelectLandmark(spot.id)}
-                      className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFFFF] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(14,77,124,0.06)] ${
+                      className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
                         active
-                          ? 'ring-2 ring-[#0E4D7C] bg-[#0E4D7C]/[0.03]'
-                          : 'hover:bg-[#FAF9F6]'
+                          ? 'ring-2 ring-[#D46A43] bg-[#FFFDF9]'
+                          : 'hover:bg-[#FFFDF9]/90'
                       }`}
                     >
                       <LandmarkMedallion
@@ -373,10 +373,10 @@ export default function App() {
                         className="w-12 h-12"
                       />
                       <div className="min-w-0">
-                        <p className="text-[11px] text-[#5F6368] tabular-nums truncate">
+                        <p className="text-[11px] text-[#596164] tabular-nums truncate">
                           {spot.number}. · {spot.visitDuration[lang]}
                         </p>
-                        <p className="text-xs font-semibold text-[#2F3236] leading-snug line-clamp-2 mt-0.5">
+                        <p className="text-xs font-semibold text-[#2C3335] leading-snug line-clamp-2 mt-0.5">
                           {spot.name[lang]}
                         </p>
                       </div>
@@ -405,7 +405,7 @@ export default function App() {
                 role="dialog"
                 aria-modal="true"
                 aria-label={selectedLandmark.name[lang]}
-                className="sheet-backdrop lg:hidden fixed inset-0 z-[60] bg-[#2F3236]/55 flex items-end justify-center p-2 sm:p-4"
+                className="sheet-backdrop lg:hidden fixed inset-0 z-[60] bg-[#2C3335]/55 flex items-end justify-center p-2 sm:p-4"
                 onClick={() => setMobileSheetOpen(false)}
               >
                 <div
@@ -459,28 +459,28 @@ export default function App() {
         )}
       </main>
 
-      <footer className="hidden md:block border-t border-[#E4E0D8] mt-10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5F6368]">
+      <footer className="hidden md:block border-t border-[#A9C7D1]/50 mt-10">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#596164]">
           <p>{UI_TEXT.footer.source[lang]}</p>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => setActiveTab('map')}
-              className="hover:text-[#0E4D7C] transition-colors cursor-pointer"
+              className="hover:text-[#165B73] transition-colors cursor-pointer"
             >
               {UI_TEXT.nav.map[lang]}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('places')}
-              className="hover:text-[#0E4D7C] transition-colors cursor-pointer"
+              className="hover:text-[#165B73] transition-colors cursor-pointer"
             >
               {UI_TEXT.nav.places[lang]}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('tour')}
-              className="hover:text-[#0E4D7C] transition-colors cursor-pointer"
+              className="hover:text-[#165B73] transition-colors cursor-pointer"
             >
               {UI_TEXT.nav.tour[lang]}
             </button>

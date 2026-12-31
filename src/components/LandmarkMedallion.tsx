@@ -19,10 +19,10 @@ export function LandmarkMedallion({
   if (failed) {
     return (
       <div
-        className={`relative rounded-full bg-gradient-to-br from-[#0E4D7C] to-[#1F7F91] text-[#FAF9F6] flex flex-col items-center justify-center shrink-0 ring-2 ring-[#9A6B3B]/50 ${className}`}
+        className={`relative rounded-full bg-gradient-to-br from-[#165B73] to-[#4D6A4D] text-[#FFFDF9] flex flex-col items-center justify-center shrink-0 ring-2 ring-[#8C6A48]/45 ${className}`}
         aria-label={alt}
       >
-        <Compass className="w-5 h-5 opacity-80" strokeWidth={1.5} />
+        <Compass className="w-5 h-5 opacity-85" strokeWidth={1.5} />
         <span className="text-xs font-semibold tabular-nums mt-0.5">{number}</span>
       </div>
     );
@@ -30,7 +30,7 @@ export function LandmarkMedallion({
 
   return (
     <div
-      className={`relative rounded-full overflow-hidden shrink-0 bg-[#EAE6DE] ring-1 ring-[#9A6B3B]/40 shadow-sm ${className}`}
+      className={`relative rounded-full overflow-hidden shrink-0 bg-[#EFE8D9] ring-1 ring-[#8C6A48]/40 shadow-sm ${className}`}
     >
       <img
         src={src}
