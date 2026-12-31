@@ -35,6 +35,10 @@ export function LandmarkMedallion({
       <img
         src={src}
         alt={alt}
+        width={360}
+        height={360}
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className="w-full h-full object-cover scale-[1.06]"

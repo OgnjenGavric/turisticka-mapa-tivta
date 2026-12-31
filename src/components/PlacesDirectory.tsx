@@ -75,7 +75,7 @@ export function PlacesDirectory({
   return (
     <section className="space-y-6">
       <div className="border-b border-[#A9C7D1]/50 pb-5">
-        <p className="text-xs tracking-widest uppercase text-[#8C6A48] font-semibold">
+        <p className="text-xs tracking-widest uppercase text-[#735538] font-semibold">
           {UI_TEXT.places.countLabel(filtered.length, lang)}
         </p>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73] mt-1">
@@ -95,6 +95,7 @@ export function PlacesDirectory({
               <button
                 key={z}
                 type="button"
+                aria-pressed={zoneFilter === z}
                 onClick={() => setZoneFilter(z)}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   zoneFilter === z
@@ -113,6 +114,7 @@ export function PlacesDirectory({
               <button
                 key={cat}
                 type="button"
+                aria-pressed={categoryFilter === cat}
                 onClick={() => setCategoryFilter(cat)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryFilter === cat
@@ -194,7 +196,7 @@ export function PlacesDirectory({
                         <span aria-hidden="true">·</span>
                         <span>{UI_TEXT.zones[spot.zone][lang]}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-medium text-[#8C6A48]">
+                        <span className="font-medium text-[#735538]">
                           {UI_TEXT.categories[spot.category][lang]}
                         </span>
                       </div>

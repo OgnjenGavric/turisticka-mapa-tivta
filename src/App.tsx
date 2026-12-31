@@ -25,6 +25,8 @@ import { PlacesDirectory } from './components/PlacesDirectory';
 import { VirtualTour } from './components/VirtualTour';
 import { RoutePlanner } from './components/RoutePlanner';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { parseInitialDeepLink, syncUrlWithState } from './hooks/useDeepLink';
+import { syncDocumentSeo } from './utils/seo';
 
 const STORAGE_SAVED_KEY = 'tivat-map-saved-v1';
 const STORAGE_LANG_KEY = 'tivat-map-lang-v1';
@@ -39,7 +41,10 @@ const CATEGORY_ITEMS: { key: CategoryKey; Icon: typeof LayoutGrid }[] = [
 ];
 
 export default function App() {
+  const [initialLink] = useState(() => parseInitialDeepLink());
+
   const [lang, setLang] = useState<Language>(() => {
+    if (initialLink.lang) return initialLink.lang;
     try {
       const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
       return saved === 'en' || saved === 'cg' || saved === 'ru' ? saved : 'cg';
@@ -61,13 +66,28 @@ export default function App() {
     }
   });
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('map');
-  const [activeZone, setActiveZone] = useState<MapZone>('town');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(
+    initialLink.tab ?? 'map',
+  );
+  const [activeZone, setActiveZone] = useState<MapZone>(
+    initialLink.zone ?? 'town',
+  );
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('all');
-  const [selectedId, setSelectedId] = useState<string>('town-4'); // Porto Montenegro default focal point
-  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<string>(
+    initialLink.landmarkId ?? (initialLink.zone === 'bay' ? 'bay-7' : 'town-4'),
+  );
+  const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(
+    () =>
+      initialLink.hasExplicitPlace &&
+      typeof window !== 'undefined' &&
+      window.innerWidth < 1024,
+  );
   const mainRef = useRef<HTMLElement>(null);
   const openTimerRef = useRef<number | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const modalHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const detailHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const wasModalOpenRef = useRef<boolean>(false);
 
   const clearOpenTimer = () => {
     if (openTimerRef.current !== null) {
@@ -103,25 +123,74 @@ export default function App() {
   }, [savedIds]);
 
   useEffect(() => {
-    if (!mobileSheetOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (mobileSheetOpen) {
+      wasModalOpenRef.current = true;
+      const frame = window.requestAnimationFrame(() => {
+        modalHeadingRef.current?.focus({ preventScroll: true });
+      });
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileSheetOpen(false);
-    };
-    const onResize = () => {
-      if (window.innerWidth >= 1024) setMobileSheetOpen(false);
-    };
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setMobileSheetOpen(false);
+      };
+      const onResize = () => {
+        if (window.innerWidth >= 1024) setMobileSheetOpen(false);
+      };
 
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('resize', onResize);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', onResize);
-    };
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('resize', onResize);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('resize', onResize);
+      };
+    }
+
+    if (wasModalOpenRef.current) {
+      wasModalOpenRef.current = false;
+      const trigger = lastTriggerRef.current;
+      if (trigger && document.body.contains(trigger)) {
+        window.requestAnimationFrame(() => {
+          trigger.focus({ preventScroll: true });
+        });
+      }
+      lastTriggerRef.current = null;
+    }
   }, [mobileSheetOpen]);
+
+  useEffect(() => {
+    if (
+      initialLink.hasExplicitPlace &&
+      typeof window !== 'undefined' &&
+      window.innerWidth >= 1024
+    ) {
+      const frame = window.requestAnimationFrame(() => {
+        detailHeadingRef.current?.focus({ preventScroll: true });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [initialLink.hasExplicitPlace]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseInitialDeepLink();
+      if (next.lang) setLang(next.lang);
+      if (next.tab) setActiveTab(next.tab);
+      if (next.zone) setActiveZone(next.zone);
+      if (next.landmarkId) setSelectedId(next.landmarkId);
+      setActiveCategory('all');
+      if (next.hasExplicitPlace && window.innerWidth < 1024) {
+        setMobileSheetOpen(true);
+      } else {
+        setMobileSheetOpen(false);
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const zoneLandmarks = useMemo(
     () =>
@@ -139,6 +208,15 @@ export default function App() {
     [selectedId, zoneLandmarks],
   );
 
+  useEffect(() => {
+    syncUrlWithState(activeTab, activeZone, selectedLandmark.id, lang);
+    syncDocumentSeo(
+      activeTab === 'map' ? selectedLandmark : null,
+      lang,
+      activeTab,
+    );
+  }, [activeTab, activeZone, selectedLandmark, lang]);
+
   const handleSelectZone = (zone: MapZone) => {
     clearOpenTimer();
     setActiveZone(zone);
@@ -150,6 +228,9 @@ export default function App() {
 
   const handleSelectLandmark = (id: string) => {
     clearOpenTimer();
+    if (document.activeElement instanceof HTMLElement) {
+      lastTriggerRef.current = document.activeElement;
+    }
     setSelectedId(id);
     if (window.innerWidth < 1024) {
       openTimerRef.current = window.setTimeout(() => {
@@ -177,6 +258,7 @@ export default function App() {
   const handleViewOnMap = (id: string) => {
     const target = LANDMARKS.find((l) => l.id === id);
     if (!target) return;
+    lastTriggerRef.current = null;
     setActiveZone(target.zone);
     setActiveCategory('all');
     setSelectedId(target.id);
@@ -293,6 +375,7 @@ export default function App() {
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveCategory(cat)}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
@@ -331,6 +414,7 @@ export default function App() {
                   onPrev={() => handleCycleLandmark(-1)}
                   onNext={() => handleCycleLandmark(1)}
                   onOpenTour={() => setActiveTab('tour')}
+                  headingRef={detailHeadingRef}
                 />
               </div>
             </div>
@@ -360,6 +444,7 @@ export default function App() {
                     <button
                       key={spot.id}
                       type="button"
+                      aria-current={active ? 'true' : undefined}
                       onClick={() => handleSelectLandmark(spot.id)}
                       className={`snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
                         active
@@ -427,6 +512,7 @@ export default function App() {
                     onClose={() => setMobileSheetOpen(false)}
                     showClose
                     isModal
+                    headingRef={modalHeadingRef}
                   />
                 </div>
               </div>

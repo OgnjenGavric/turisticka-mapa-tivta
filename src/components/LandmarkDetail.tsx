@@ -1,9 +1,12 @@
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import {
   Bookmark,
+  Check,
   ChevronLeft,
   ChevronRight,
   Compass,
   ExternalLink,
+  Link2,
   X,
 } from 'lucide-react';
 import {
@@ -12,6 +15,7 @@ import {
   Language,
   UI_TEXT,
 } from '../data/landmarks';
+import { buildLandmarkShareUrl } from '../utils/seo';
 import { LandmarkMedallion } from './LandmarkMedallion';
 
 interface LandmarkDetailProps {
@@ -25,7 +29,14 @@ interface LandmarkDetailProps {
   onClose?: () => void;
   showClose?: boolean;
   isModal?: boolean;
+  headingRef?: RefObject<HTMLHeadingElement | null>;
 }
+
+const COPY_LABELS: Record<Language, { copy: string; copied: string }> = {
+  cg: { copy: 'Kopiraj link', copied: 'Kopirano!' },
+  en: { copy: 'Copy link', copied: 'Copied!' },
+  ru: { copy: 'Скопировать', copied: 'Скопировано!' },
+};
 
 export function LandmarkDetail({
   landmark,
@@ -38,8 +49,68 @@ export function LandmarkDetail({
   onClose,
   showClose = false,
   isModal = false,
+  headingRef,
 }: LandmarkDetailProps) {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${landmark.coords.lat},${landmark.coords.lng}`;
+
+  useEffect(() => {
+    setCopied(false);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  }, [landmark.id]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyLink = async () => {
+    const shareUrl = buildLandmarkShareUrl(landmark, lang);
+    let ok = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+
+    if (!ok) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.pointerEvents = 'none';
+        document.body.appendChild(textarea);
+        textarea.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        ok = false;
+      }
+    }
+
+    if (ok) {
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
+    }
+  };
 
   return (
     <article
@@ -67,11 +138,15 @@ export function LandmarkDetail({
                 <span aria-hidden="true">·</span>
                 <span>{UI_TEXT.zones[landmark.zone][lang]}</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-medium text-[#8C6A48]">
+                <span className="font-medium text-[#735538]">
                   {UI_TEXT.categories[landmark.category][lang]}
                 </span>
               </div>
-              <h2 className="font-display text-2xl sm:text-[26px] font-bold leading-tight text-[#165B73] mt-1">
+              <h2
+                ref={headingRef}
+                tabIndex={headingRef ? -1 : undefined}
+                className="font-display text-2xl sm:text-[26px] font-bold leading-tight text-[#165B73] mt-1 focus:outline-none"
+              >
                 {landmark.name[lang]}
               </h2>
             </div>
@@ -124,6 +199,24 @@ export function LandmarkDetail({
             <Compass className="w-3.5 h-3.5" strokeWidth={1.75} />
             360°
           </button>
+
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            aria-live="polite"
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              copied
+                ? 'bg-[#4D6A4D] text-[#FFFDF9] shadow-sm'
+                : 'text-[#2C3335] bg-[#EFE8D9] hover:bg-[#E6DEC9]'
+            }`}
+          >
+            {copied ? (
+              <Check className="w-3.5 h-3.5" strokeWidth={2} />
+            ) : (
+              <Link2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+            )}
+            {copied ? COPY_LABELS[lang].copied : COPY_LABELS[lang].copy}
+          </button>
         </div>
       </div>
 
@@ -148,7 +241,7 @@ export function LandmarkDetail({
                 key={idx}
                 className="flex items-start gap-2.5 leading-snug"
               >
-                <span className="text-[#8C6A48] font-semibold tabular-nums shrink-0">
+                <span className="text-[#735538] font-semibold tabular-nums shrink-0">
                   {idx + 1}.
                 </span>
                 <span>{item}</span>
@@ -196,7 +289,7 @@ export function LandmarkDetail({
 
         {/* Quiet warm sand visitor tip */}
         <div className="bg-[#F8F3E8] rounded-2xl px-4 py-3.5 text-sm text-[#2C3335] border border-[#D9A04B]/30">
-          <span className="font-semibold text-[#8C6A48]">
+          <span className="font-semibold text-[#735538]">
             {UI_TEXT.detail.tip[lang]}:{' '}
           </span>
           {landmark.tip[lang]}

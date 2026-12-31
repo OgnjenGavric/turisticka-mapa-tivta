@@ -39,7 +39,7 @@ export function RoutePlanner({
     <section className="space-y-8">
       <div className="border-b border-[#A9C7D1]/50 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs tracking-widest uppercase text-[#8C6A48] font-semibold tabular-nums">
+          <p className="text-xs tracking-widest uppercase text-[#735538] font-semibold tabular-nums">
             {UI_TEXT.route.stopsCount(savedStops.length, lang)}
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#165B73] mt-1">
@@ -93,7 +93,7 @@ export function RoutePlanner({
                   <div className="text-xs text-[#3C4446] tabular-nums flex flex-wrap items-center gap-x-1.5">
                     <span>{UI_TEXT.zones[stop.zone][lang]}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-medium text-[#8C6A48]">
+                    <span className="font-medium text-[#735538]">
                       {UI_TEXT.categories[stop.category][lang]}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -159,7 +159,7 @@ export function RoutePlanner({
               className="bg-[#FFFDF9] rounded-2xl shadow-[0_2px_14px_rgba(44,51,53,0.07)] hover:shadow-[0_6px_22px_rgba(44,51,53,0.12)] p-5 flex flex-col justify-between gap-4 transition-shadow"
             >
               <div>
-                <p className="text-xs text-[#8C6A48] font-medium tabular-nums">
+                <p className="text-xs text-[#735538] font-medium tabular-nums">
                   {route.duration[lang]} ·{' '}
                   {UI_TEXT.route.stopsCount(route.stopIds.length, lang)}
                 </p>

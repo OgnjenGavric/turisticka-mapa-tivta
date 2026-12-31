@@ -268,6 +268,10 @@ export function InteractiveMap({
                       : 'Tourist Map of Tivat — Bay, Islands & Luštica'
               }
               draggable={false}
+              width={asset.width}
+              height={asset.height}
+              decoding="async"
+              fetchPriority="high"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
               className="w-full h-full block rounded-md shadow-md pointer-events-none"
@@ -414,7 +418,7 @@ export function InteractiveMap({
                       : 'text-[#2C3335] hover:bg-[#EFE8D9]/70'
                 }`}
               >
-                <span className="tabular-nums font-semibold text-[#8C6A48] w-5 shrink-0">
+                <span className="tabular-nums font-semibold text-[#735538] w-5 shrink-0">
                   {spot.number}.
                 </span>
                 <span className="truncate">{spot.name[lang]}</span>
