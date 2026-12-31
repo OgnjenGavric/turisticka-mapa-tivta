@@ -109,7 +109,7 @@ export function PlacesDirectory({
           </div>
 
           {/* Scrollable icon category chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 max-w-full">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1.5 -my-1 px-1 -mx-1 max-w-full">
             {CATEGORIES.map(({ key: cat, Icon }) => (
               <button
                 key={cat}

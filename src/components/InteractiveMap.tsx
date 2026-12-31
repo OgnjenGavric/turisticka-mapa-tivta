@@ -328,8 +328,8 @@ export function InteractiveMap({
             const isHovered = hoveredId === spot.id;
             const isFocused = focusedId === spot.id;
             const isSaved = savedIds.includes(spot.id);
-            const isDimmed =
-              activeCategory !== 'all' && spot.category !== activeCategory;
+            const isFilteredMatch =
+              activeCategory !== 'all' && spot.category === activeCategory;
             const routeIndex = routeStops.findIndex((s) => s.id === spot.id);
 
             // Height percentage scales by container aspect ratio to remain a true circle
@@ -364,33 +364,35 @@ export function InteractiveMap({
                   width: `${spot.hotspot.diameter}%`,
                   height: `${heightPct}%`,
                 }}
-                className={`group hotspot-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer focus-visible:outline-none ${
+                className={`group hotspot-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent cursor-pointer focus-visible:outline-none hover:ring-4 hover:ring-[#D46A43]/80 ${
                   isHovered || isFocused
                     ? 'z-40'
                     : isSelected
                       ? 'z-30'
-                      : 'z-20'
-                } ${
-                  isDimmed
-                    ? 'bg-[#2C3335]/40 opacity-65 hover:opacity-95'
-                    : 'bg-transparent hover:ring-4 hover:ring-[#D46A43]/80'
+                      : isFilteredMatch
+                        ? 'z-[25]'
+                        : 'z-20'
                 } ${
                   isSelected
                     ? 'ring-4 ring-[#D46A43] shadow-[0_0_0_7px_rgba(255,253,249,0.95),0_10px_28px_rgba(184,81,45,0.42)] scale-[1.04]'
-                    : isSaved && !isDimmed
-                      ? 'ring-3 ring-[#D9A04B] shadow-[0_0_0_4px_rgba(255,253,249,0.85)]'
-                      : ''
+                    : isFilteredMatch
+                      ? 'ring-4 ring-[#4D6A4D] shadow-[0_0_0_6px_rgba(255,253,249,0.95),0_8px_22px_rgba(77,106,77,0.42)] scale-[1.04]'
+                      : isSaved
+                        ? 'ring-3 ring-[#D9A04B] shadow-[0_0_0_4px_rgba(255,253,249,0.85)]'
+                        : ''
                 }`}
               >
-                {/* Crisp subtle number badge when selected, saved, or route active */}
-                {(isSelected || isSaved || showLabels) && (
+                {/* Crisp subtle number badge when selected, filtered, saved, or labels active */}
+                {(isSelected || isFilteredMatch || isSaved || showLabels) && (
                   <span
                     className={`absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full flex items-center justify-center text-[11px] font-bold tabular-nums shadow-md transition-transform ${
                       isSelected
                         ? 'bg-[#B8512D] text-[#FFFDF9]'
-                        : isSaved
-                          ? 'bg-[#D9A04B] text-[#2C3335]'
-                          : 'bg-[#FFFDF9] text-[#2C3335] border border-[#8C6A48]/50'
+                        : isFilteredMatch
+                          ? 'bg-[#4D6A4D] text-[#FFFDF9] ring-2 ring-[#FFFDF9]'
+                          : isSaved
+                            ? 'bg-[#D9A04B] text-[#2C3335]'
+                            : 'bg-[#FFFDF9] text-[#2C3335] border border-[#8C6A48]/50'
                     }`}
                   >
                     {routeIndex >= 0 && showRouteLine
@@ -451,8 +453,8 @@ export function InteractiveMap({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
           {allZoneLandmarks.map((spot) => {
             const isSelected = selectedId === spot.id;
-            const isDimmed =
-              activeCategory !== 'all' && spot.category !== activeCategory;
+            const isFilteredMatch =
+              activeCategory !== 'all' && spot.category === activeCategory;
             const isSaved = savedIds.includes(spot.id);
             return (
               <button
@@ -462,12 +464,18 @@ export function InteractiveMap({
                 className={`flex items-center gap-2.5 text-left py-2 px-3 -mx-2 rounded-full transition-colors cursor-pointer text-sm ${
                   isSelected
                     ? 'bg-[#A9C7D1]/30 text-[#165B73] font-semibold'
-                    : isDimmed
-                      ? 'text-[#8F9699] hover:bg-[#EFE8D9]/50'
+                    : isFilteredMatch
+                      ? 'bg-[#4D6A4D]/14 text-[#2C3335] font-semibold ring-1 ring-inset ring-[#4D6A4D]/35 hover:bg-[#4D6A4D]/22'
                       : 'text-[#2C3335] hover:bg-[#EFE8D9]/70'
                 }`}
               >
-                <span className="tabular-nums font-semibold text-[#735538] w-5 shrink-0">
+                <span
+                  className={`tabular-nums font-semibold w-5 shrink-0 ${
+                    isFilteredMatch && !isSelected
+                      ? 'text-[#4D6A4D]'
+                      : 'text-[#735538]'
+                  }`}
+                >
                   {spot.number}.
                 </span>
                 <span className="truncate">{spot.name[lang]}</span>

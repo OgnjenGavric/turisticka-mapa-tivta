@@ -407,7 +407,7 @@ export default function App() {
             </div>
 
             {/* Play-Store-inspired horizontal swipeable pill category chips */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 -my-1 -mx-4 px-4 sm:mx-0 sm:px-0">
               {availableCategories.map(({ key: cat, Icon }) => {
                 const isActive = activeCategory === cat;
                 return (
