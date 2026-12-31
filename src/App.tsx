@@ -379,7 +379,7 @@ export default function App() {
                       ? 'Izbor dijela mape'
                       : 'Map panel selector'
                 }
-                className="inline-flex items-center p-1 bg-[#EFE8D9] rounded-full self-start lg:self-auto shrink-0"
+                className="inline-flex items-center p-1 bg-[#EFE8D9] ring-1 ring-[#A9C7D1]/55 rounded-full self-start lg:self-auto shrink-0"
               >
                 {(['town', 'bay'] as const).map((zone) => {
                   const isActive = activeZone === zone;
