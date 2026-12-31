@@ -43,6 +43,8 @@ export function InteractiveMap({
   const [showLabels, setShowLabels] = useState(false);
   const [showRouteLine, setShowRouteLine] = useState(true);
   const [imgFailed, setImgFailed] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [focusedId, setFocusedId] = useState<string | null>(null);
 
   const dragStartRef = useRef<{ x: number; y: number; px: number; py: number } | null>(
     null,
@@ -52,12 +54,22 @@ export function InteractiveMap({
 
   const asset = MAP_ASSETS[zone];
 
-  // Reset zoom/pan when switching map panel
+  // Reset zoom/pan and transient hover/focus when switching map panel
   useEffect(() => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setImgFailed(false);
+    setHoveredId(null);
+    setFocusedId(null);
   }, [zone]);
+
+  // Clear sticky hover/focus when marker selection is dismissed (e.g. closing mobile popup)
+  useEffect(() => {
+    if (selectedId === null) {
+      setHoveredId(null);
+      setFocusedId(null);
+    }
+  }, [selectedId]);
 
   const clampPan = (nx: number, ny: number, z: number) => {
     if (z <= 1 || !viewportRef.current) return { x: 0, y: 0 };
@@ -313,6 +325,8 @@ export function InteractiveMap({
           {/* Clickable porthole hotspots mapped directly over the artwork */}
           {allZoneLandmarks.map((spot) => {
             const isSelected = selectedId === spot.id;
+            const isHovered = hoveredId === spot.id;
+            const isFocused = focusedId === spot.id;
             const isSaved = savedIds.includes(spot.id);
             const isDimmed =
               activeCategory !== 'all' && spot.category !== activeCategory;
@@ -327,6 +341,18 @@ export function InteractiveMap({
                 type="button"
                 aria-label={`${spot.number}. ${spot.name[lang]}`}
                 aria-pressed={isSelected}
+                onMouseEnter={() => setHoveredId(spot.id)}
+                onMouseLeave={() =>
+                  setHoveredId((prev) => (prev === spot.id ? null : prev))
+                }
+                onFocus={(e) => {
+                  if (e.currentTarget.matches(':focus-visible')) {
+                    setFocusedId(spot.id);
+                  }
+                }}
+                onBlur={() =>
+                  setFocusedId((prev) => (prev === spot.id ? null : prev))
+                }
                 onClick={(e) => {
                   e.stopPropagation();
                   if (didMoveRef.current) return;
@@ -338,13 +364,19 @@ export function InteractiveMap({
                   width: `${spot.hotspot.diameter}%`,
                   height: `${heightPct}%`,
                 }}
-                className={`group hotspot-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full z-20 cursor-pointer focus-visible:outline-none ${
+                className={`group hotspot-ring absolute -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer focus-visible:outline-none ${
+                  isHovered || isFocused
+                    ? 'z-40'
+                    : isSelected
+                      ? 'z-30'
+                      : 'z-20'
+                } ${
                   isDimmed
                     ? 'bg-[#2C3335]/40 opacity-65 hover:opacity-95'
                     : 'bg-transparent hover:ring-4 hover:ring-[#D46A43]/80'
                 } ${
                   isSelected
-                    ? 'ring-4 ring-[#D46A43] shadow-[0_0_0_7px_rgba(255,253,249,0.95),0_10px_28px_rgba(184,81,45,0.42)] scale-[1.04] z-30'
+                    ? 'ring-4 ring-[#D46A43] shadow-[0_0_0_7px_rgba(255,253,249,0.95),0_10px_28px_rgba(184,81,45,0.42)] scale-[1.04]'
                     : isSaved && !isDimmed
                       ? 'ring-3 ring-[#D9A04B] shadow-[0_0_0_4px_rgba(255,253,249,0.85)]'
                       : ''
@@ -366,26 +398,43 @@ export function InteractiveMap({
                       : spot.number}
                   </span>
                 )}
+              </button>
+            );
+          })}
 
-                {/* Hover / Always-visible crisp label tag with edge-aware alignment */}
+          {/* Dedicated top overlay for label pills so tooltips never slip behind neighboring medallions */}
+          <div className="pointer-events-none absolute inset-0 z-50">
+            {allZoneLandmarks.map((spot) => {
+              const isSelected = selectedId === spot.id;
+              const isActive = hoveredId === spot.id || focusedId === spot.id;
+              const isVisible = showLabels || isSelected || isActive;
+              if (!isVisible) return null;
+
+              const heightPct =
+                (spot.hotspot.diameter * asset.width) / asset.height;
+
+              return (
                 <span
-                  className={`pointer-events-none absolute top-full mt-1.5 px-3 py-1 rounded-full bg-[#2C3335]/94 text-[#F8F3E8] text-[11px] font-medium whitespace-nowrap shadow-md transition-opacity duration-150 ${
-                    spot.hotspot.x < 28
-                      ? 'left-0'
-                      : spot.hotspot.x > 72
-                        ? 'right-0'
-                        : 'left-1/2 -translate-x-1/2'
+                  key={`label-${spot.id}`}
+                  style={{
+                    left: `${spot.hotspot.x}%`,
+                    top: `${spot.hotspot.y + heightPct / 2}%`,
+                  }}
+                  className={`pointer-events-none absolute mt-2 px-3 py-1 rounded-full bg-[#2C3335]/95 text-[#F8F3E8] text-[11px] font-medium whitespace-nowrap shadow-lg ring-1 ring-[#FFFDF9]/15 transition-opacity duration-150 ${
+                    isActive ? 'z-30' : isSelected ? 'z-20' : 'z-10'
                   } ${
-                    showLabels || isSelected
-                      ? 'opacity-100'
-                      : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                    spot.hotspot.x < 28
+                      ? '-translate-x-2'
+                      : spot.hotspot.x > 72
+                        ? '-translate-x-[calc(100%-0.5rem)]'
+                        : '-translate-x-1/2'
                   }`}
                 >
                   {spot.number}. {spot.name[lang]}
                 </span>
-              </button>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 

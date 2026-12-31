@@ -82,6 +82,7 @@ export default function App() {
       typeof window !== 'undefined' &&
       window.innerWidth < 1024,
   );
+  const [markerHighlightActive, setMarkerHighlightActive] = useState<boolean>(true);
   const mainRef = useRef<HTMLElement>(null);
   const openTimerRef = useRef<number | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -132,7 +133,10 @@ export default function App() {
       document.body.style.overflow = 'hidden';
 
       const onKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') setMobileSheetOpen(false);
+        if (e.key === 'Escape') {
+          setMobileSheetOpen(false);
+          setMarkerHighlightActive(false);
+        }
       };
       const onResize = () => {
         if (window.innerWidth >= 1024) setMobileSheetOpen(false);
@@ -180,6 +184,7 @@ export default function App() {
       if (next.tab) setActiveTab(next.tab);
       if (next.zone) setActiveZone(next.zone);
       if (next.landmarkId) setSelectedId(next.landmarkId);
+      setMarkerHighlightActive(true);
       setActiveCategory('all');
       if (next.hasExplicitPlace && window.innerWidth < 1024) {
         setMobileSheetOpen(true);
@@ -217,10 +222,16 @@ export default function App() {
     );
   }, [activeTab, activeZone, selectedLandmark, lang]);
 
+  const closeMobileSheet = () => {
+    setMobileSheetOpen(false);
+    setMarkerHighlightActive(false);
+  };
+
   const handleSelectZone = (zone: MapZone) => {
     clearOpenTimer();
     setActiveZone(zone);
     setActiveCategory('all');
+    setMarkerHighlightActive(true);
     const first = LANDMARKS.find((l) => l.zone === zone && l.number === (zone === 'town' ? 4 : 7));
     if (first) setSelectedId(first.id);
     setMobileSheetOpen(false);
@@ -232,6 +243,7 @@ export default function App() {
       lastTriggerRef.current = document.activeElement;
     }
     setSelectedId(id);
+    setMarkerHighlightActive(true);
     if (window.innerWidth < 1024) {
       openTimerRef.current = window.setTimeout(() => {
         openTimerRef.current = null;
@@ -253,6 +265,7 @@ export default function App() {
         ? 0
         : (idx + direction + zoneLandmarks.length) % zoneLandmarks.length;
     setSelectedId(zoneLandmarks[nextIdx].id);
+    setMarkerHighlightActive(true);
   };
 
   const handleViewOnMap = (id: string) => {
@@ -262,6 +275,7 @@ export default function App() {
     setActiveZone(target.zone);
     setActiveCategory('all');
     setSelectedId(target.id);
+    setMarkerHighlightActive(true);
     setActiveTab('map');
     setMobileSheetOpen(window.innerWidth < 1024);
     scrollToTop();
@@ -283,6 +297,7 @@ export default function App() {
     if (first) {
       setActiveZone(first.zone);
       setSelectedId(first.id);
+      setMarkerHighlightActive(true);
     }
     setActiveTab('map');
     scrollToTop();
@@ -396,7 +411,7 @@ export default function App() {
                 <InteractiveMap
                   zone={activeZone}
                   allZoneLandmarks={zoneLandmarks}
-                  selectedId={selectedLandmark.id}
+                  selectedId={markerHighlightActive ? selectedLandmark.id : null}
                   activeCategory={activeCategory}
                   savedIds={savedIds}
                   lang={lang}
@@ -439,7 +454,8 @@ export default function App() {
               </div>
               <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 py-1.5 scroll-px-4 snap-x">
                 {browseLandmarks.map((spot) => {
-                  const active = selectedLandmark.id === spot.id;
+                  const active =
+                    markerHighlightActive && selectedLandmark.id === spot.id;
                   return (
                     <button
                       key={spot.id}
@@ -492,7 +508,7 @@ export default function App() {
                 aria-modal="true"
                 aria-label={selectedLandmark.name[lang]}
                 className="sheet-backdrop lg:hidden fixed inset-0 z-[60] bg-[#2C3335]/55 flex items-end justify-center p-2 sm:p-4"
-                onClick={() => setMobileSheetOpen(false)}
+                onClick={closeMobileSheet}
               >
                 <div
                   className="sheet-panel w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden"
@@ -509,7 +525,7 @@ export default function App() {
                       setMobileSheetOpen(false);
                       setActiveTab('tour');
                     }}
-                    onClose={() => setMobileSheetOpen(false)}
+                    onClose={closeMobileSheet}
                     showClose
                     isModal
                     headingRef={modalHeadingRef}
