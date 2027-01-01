@@ -95,8 +95,7 @@ export function VirtualTour({ lang }: VirtualTourProps) {
             title={UI_TEXT.tour.title[lang]}
             width="100%"
             height="100%"
-            allow="fullscreen; accelerometer; gyroscope; magnetometer; vr"
-            allowFullScreen
+            allow="fullscreen; accelerometer; gyroscope; magnetometer"
             loading="eager"
             className="w-full h-full border-0 block"
           />

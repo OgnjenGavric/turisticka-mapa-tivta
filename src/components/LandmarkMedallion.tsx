@@ -34,7 +34,7 @@ export const LandmarkMedallion = memo(function LandmarkMedallion({
     <div
       className={`relative rounded-full overflow-hidden shrink-0 bg-[#EFE8D9] ring-1 ring-[#8C6A48]/40 shadow-sm ${className}`}
     >
-      <picture>
+      <picture className="block w-full h-full">
         {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
         <img
           src={src}

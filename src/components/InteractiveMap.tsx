@@ -323,7 +323,7 @@ export const InteractiveMap = memo(function InteractiveMap({
               </p>
             </div>
           ) : (
-            <picture>
+            <picture className="block w-full h-full">
               {mapWebpSrc && <source srcSet={mapWebpSrc} type="image/webp" />}
               <img
                 src={asset.src}
