@@ -31,31 +31,17 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     background-color: var(--bg-sand);
     color: var(--color-slate);
   }
 
   body {
-    background-color: transparent;
+    background-color: var(--bg-sand);
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(22, 91, 115, 0.11), transparent 44%),
+      radial-gradient(circle at 88% 82%, rgba(212, 106, 67, 0.10), transparent 46%);
+    background-attachment: scroll;
     position: relative;
-    isolation: isolate;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    z-index: -1;
-    pointer-events: none;
-    filter: blur(65px);
-    opacity: var(--blob-opacity);
-    inset: -20%;
-    background:
-      radial-gradient(circle at 18% 24%, var(--blob-a), transparent var(--blob-size)),
-      radial-gradient(circle at 82% 76%, var(--blob-b), transparent var(--blob-size));
-    transition: opacity 0.4s ease;
-    animation: 9s ease-in-out 0s infinite alternate none running bg-drift;
-    will-change: transform;
   }
 
   h1, h2, h3, .font-display {
@@ -83,26 +69,12 @@
 
 .map-canvas-surface {
   position: relative;
-  isolation: isolate;
   background-color: #EFE8D9;
   background-image:
-    radial-gradient(rgba(22, 91, 115, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.map-canvas-surface::before {
-  content: "";
-  position: absolute;
-  inset: -25%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(55px);
-  opacity: 0.22;
-  background:
-    radial-gradient(circle at 18% 22%, var(--blob-a), transparent 46%),
-    radial-gradient(circle at 82% 78%, var(--blob-b), transparent 44%);
-  animation: 10s ease-in-out 0s infinite alternate none running bg-drift;
-  will-change: transform;
+    radial-gradient(rgba(22, 91, 115, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 16% 18%, rgba(22, 91, 115, 0.11), transparent 52%),
+    radial-gradient(circle at 84% 82%, rgba(212, 106, 67, 0.09), transparent 50%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
 }
 
 .hotspot-ring {
@@ -150,40 +122,12 @@
 
 .popup-ambient {
   position: relative;
-  isolation: isolate;
-}
-
-.popup-ambient::before {
-  content: "";
-  position: absolute;
-  inset: -25%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(52px);
-  opacity: 0.15;
-  background:
-    radial-gradient(circle at 14% 16%, var(--blob-a), transparent 46%),
-    radial-gradient(circle at 86% 84%, var(--blob-b), transparent 44%);
-  animation: 10s ease-in-out 0s infinite alternate none running bg-drift;
-  will-change: transform;
-}
-
-@keyframes bg-drift {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(2%, 2%, 0) scale(1.06);
-  }
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(22, 91, 115, 0.075), transparent 50%),
+    radial-gradient(circle at 90% 88%, rgba(212, 106, 67, 0.065), transparent 48%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  .popup-ambient::before,
-  .map-canvas-surface::before {
-    animation: none !important;
-  }
-
   .hotspot-ring,
   * {
     scroll-behavior: auto !important;

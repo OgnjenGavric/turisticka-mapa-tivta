@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Anchor,
   Building2,
@@ -21,16 +21,34 @@ import { Header } from './components/Header';
 import { BottomNav } from './components/BottomNav';
 import { InteractiveMap } from './components/InteractiveMap';
 import { LandmarkDetail } from './components/LandmarkDetail';
-import { LandmarkMedallion } from './components/LandmarkMedallion';
-import { PlacesDirectory } from './components/PlacesDirectory';
-import { VirtualTour } from './components/VirtualTour';
-import { RoutePlanner } from './components/RoutePlanner';
+import { QuickBrowseStrip } from './components/QuickBrowseStrip';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { parseInitialDeepLink, syncUrlWithState } from './hooks/useDeepLink';
 import { syncDocumentSeo } from './utils/seo';
 
+const PlacesDirectory = lazy(() =>
+  import('./components/PlacesDirectory').then((m) => ({
+    default: m.PlacesDirectory,
+  })),
+);
+const VirtualTour = lazy(() =>
+  import('./components/VirtualTour').then((m) => ({
+    default: m.VirtualTour,
+  })),
+);
+const RoutePlanner = lazy(() =>
+  import('./components/RoutePlanner').then((m) => ({
+    default: m.RoutePlanner,
+  })),
+);
+
 const STORAGE_SAVED_KEY = 'tivat-map-saved-v1';
 const STORAGE_LANG_KEY = 'tivat-map-lang-v1';
+
+const ZONE_COUNTS: Record<MapZone, number> = {
+  town: LANDMARKS.filter((l) => l.zone === 'town').length,
+  bay: LANDMARKS.filter((l) => l.zone === 'bay').length,
+};
 
 const CATEGORY_ITEMS: { key: CategoryKey; Icon: typeof LayoutGrid }[] = [
   { key: 'all', Icon: LayoutGrid },
@@ -96,21 +114,21 @@ export default function App() {
   const detailHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const wasModalOpenRef = useRef<boolean>(false);
 
-  const clearOpenTimer = () => {
+  const clearOpenTimer = useCallback(() => {
     if (openTimerRef.current !== null) {
       window.clearTimeout(openTimerRef.current);
       openTimerRef.current = null;
     }
-  };
+  }, []);
 
   useEffect(() => {
     return () => clearOpenTimer();
-  }, []);
+  }, [clearOpenTimer]);
 
-  const scrollToTop = () => {
+  const scrollToTop = useCallback(() => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'cg' ? 'sr' : lang;
@@ -285,27 +303,40 @@ export default function App() {
     setMobileSheetOpen(false);
   };
 
-  const handleSelectLandmark = (id: string) => {
-    clearOpenTimer();
-    if (document.activeElement instanceof HTMLElement) {
-      lastTriggerRef.current = document.activeElement;
-    }
-    setSelectedId(id);
-    setMarkerHighlightActive(true);
-    setHasExplicitSelection(true);
-    if (window.innerWidth < 1024) {
-      openTimerRef.current = window.setTimeout(() => {
-        openTimerRef.current = null;
-        setMobileSheetOpen(true);
-      }, 380);
-    }
-  };
+  const handleSelectLandmark = useCallback(
+    (id: string) => {
+      clearOpenTimer();
+      if (document.activeElement instanceof HTMLElement) {
+        lastTriggerRef.current = document.activeElement;
+      }
+      setSelectedId(id);
+      setMarkerHighlightActive(true);
+      setHasExplicitSelection(true);
+      if (window.innerWidth < 1024) {
+        openTimerRef.current = window.setTimeout(() => {
+          openTimerRef.current = null;
+          setMobileSheetOpen(true);
+        }, 380);
+      }
+    },
+    [clearOpenTimer],
+  );
 
-  const handleToggleSave = (id: string) => {
+  const handleToggleSave = useCallback((id: string) => {
     setSavedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
-  };
+  }, []);
+
+  const handleSelectTab = useCallback(
+    (tab: ActiveTab) => {
+      clearOpenTimer();
+      setActiveTab(tab);
+      setMobileSheetOpen(false);
+      scrollToTop();
+    },
+    [clearOpenTimer, scrollToTop],
+  );
 
   const handleCycleLandmark = (direction: -1 | 1) => {
     const idx = zoneLandmarks.findIndex((l) => l.id === selectedLandmark.id);
@@ -372,12 +403,7 @@ export default function App() {
         lang={lang}
         activeTab={activeTab}
         savedCount={savedIds.length}
-        onSelectTab={(tab) => {
-          clearOpenTimer();
-          setActiveTab(tab);
-          setMobileSheetOpen(false);
-          scrollToTop();
-        }}
+        onSelectTab={handleSelectTab}
         onSelectLang={setLang}
         onResetHome={handleResetHome}
       />
@@ -412,7 +438,7 @@ export default function App() {
               >
                 {(['town', 'bay'] as const).map((zone) => {
                   const isActive = activeZone === zone;
-                  const count = LANDMARKS.filter((l) => l.zone === zone).length;
+                  const count = ZONE_COUNTS[zone];
                   const ZoneIcon = zone === 'town' ? Building2 : Sailboat;
                   return (
                     <button
@@ -523,61 +549,14 @@ export default function App() {
             </div>
 
             {/* Quick horizontal browse strip on mobile/tablet (Play-Store-inspired) */}
-            <div className="lg:hidden space-y-2.5 pt-1">
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#2C3335]">
-                  {lang === 'ru'
-                    ? 'Быстрый обзор'
-                    : lang === 'cg'
-                      ? 'Brzi pregled'
-                      : 'Quick browse'}
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('places')}
-                  className="text-xs font-semibold text-[#165B73] hover:text-[#104558] cursor-pointer"
-                >
-                  {lang === 'ru' ? 'Все места' : lang === 'cg' ? 'Sve lokacije' : 'See all'}
-                </button>
-              </div>
-              <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 py-1.5 scroll-px-4 snap-x">
-                {browseLandmarks.map((spot) => {
-                  const active =
-                    markerHighlightActive && selectedLandmark.id === spot.id;
-                  return (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      aria-current={active ? 'true' : undefined}
-                      onClick={() => handleSelectLandmark(spot.id)}
-                      className={`group snap-start shrink-0 w-[236px] text-left bg-[#FFFDF9] rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all duration-200 shadow-[0_2px_10px_rgba(44,51,53,0.07)] ${
-                        active
-                          ? 'ring-2 ring-inset ring-[#D46A43] bg-[#FFFDF9]'
-                          : 'hover:bg-[#EFE8D9]/55 hover:shadow-[0_6px_18px_rgba(22,91,115,0.12)] hover:-translate-y-0.5 hover:ring-1 hover:ring-inset hover:ring-[#A9C7D1]/70'
-                      }`}
-                    >
-                      <LandmarkMedallion
-                        src={spot.thumbnail}
-                        alt={spot.name[lang]}
-                        number={spot.number}
-                        className="w-12 h-12"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#2C3335] group-hover:text-[#165B73] transition-colors duration-200 leading-snug line-clamp-2">
-                          <span className="text-[#735538] font-bold tabular-nums mr-1">
-                            {spot.number}.
-                          </span>
-                          {spot.name[lang]}
-                        </p>
-                        <p className="text-[11px] text-[#3C4446] tabular-nums truncate mt-1">
-                          {spot.visitDuration[lang]}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <QuickBrowseStrip
+              lang={lang}
+              landmarks={browseLandmarks}
+              selectedId={selectedLandmark.id}
+              markerHighlightActive={markerHighlightActive}
+              onSelectLandmark={handleSelectLandmark}
+              onSeeAll={handleSelectTab}
+            />
 
             {/* Mobile slide-over modal triggered when tapping a map marker */}
             {mobileSheetOpen && (
@@ -616,30 +595,42 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'places' && (
-          <PlacesDirectory
-            lang={lang}
-            savedIds={savedIds}
-            onToggleSave={handleToggleSave}
-            onViewOnMap={handleViewOnMap}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-live="polite"
+              className="py-16 flex items-center justify-center"
+            >
+              <div className="w-8 h-8 rounded-full border-2 border-[#A9C7D1] border-t-[#165B73] animate-spin" />
+            </div>
+          }
+        >
+          {activeTab === 'places' && (
+            <PlacesDirectory
+              lang={lang}
+              savedIds={savedIds}
+              onToggleSave={handleToggleSave}
+              onViewOnMap={handleViewOnMap}
+            />
+          )}
 
-        {activeTab === 'tour' && <VirtualTour lang={lang} />}
+          {activeTab === 'tour' && <VirtualTour lang={lang} />}
 
-        {activeTab === 'route' && (
-          <RoutePlanner
-            lang={lang}
-            savedIds={savedIds}
-            onMoveStop={handleMoveStop}
-            onRemoveStop={(id) =>
-              setSavedIds((prev) => prev.filter((item) => item !== id))
-            }
-            onClearAll={() => setSavedIds([])}
-            onLoadRoute={handleLoadRoute}
-            onViewOnMap={handleViewOnMap}
-          />
-        )}
+          {activeTab === 'route' && (
+            <RoutePlanner
+              lang={lang}
+              savedIds={savedIds}
+              onMoveStop={handleMoveStop}
+              onRemoveStop={(id) =>
+                setSavedIds((prev) => prev.filter((item) => item !== id))
+              }
+              onClearAll={() => setSavedIds([])}
+              onLoadRoute={handleLoadRoute}
+              onViewOnMap={handleViewOnMap}
+            />
+          )}
+        </Suspense>
       </main>
 
       <footer className="border-t border-[#A9C7D1]/50 mt-6 md:mt-10">
@@ -688,12 +679,7 @@ export default function App() {
         lang={lang}
         activeTab={activeTab}
         savedCount={savedIds.length}
-        onSelectTab={(tab) => {
-          clearOpenTimer();
-          setActiveTab(tab);
-          setMobileSheetOpen(false);
-          scrollToTop();
-        }}
+        onSelectTab={handleSelectTab}
       />
 
       <OfflineIndicator lang={lang} />

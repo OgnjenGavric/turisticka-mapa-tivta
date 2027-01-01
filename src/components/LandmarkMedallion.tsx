@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Compass } from 'lucide-react';
+import { toWebpUrl } from '../utils/media';
 
 interface LandmarkMedallionProps {
   src: string;
@@ -8,13 +9,14 @@ interface LandmarkMedallionProps {
   className?: string;
 }
 
-export function LandmarkMedallion({
+export const LandmarkMedallion = memo(function LandmarkMedallion({
   src,
   alt,
   number,
   className = 'w-20 h-20',
 }: LandmarkMedallionProps) {
   const [failed, setFailed] = useState(false);
+  const webpSrc = toWebpUrl(src);
 
   if (failed) {
     return (
@@ -32,17 +34,20 @@ export function LandmarkMedallion({
     <div
       className={`relative rounded-full overflow-hidden shrink-0 bg-[#EFE8D9] ring-1 ring-[#8C6A48]/40 shadow-sm ${className}`}
     >
-      <img
-        src={src}
-        alt={alt}
-        width={360}
-        height={360}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-        className="w-full h-full object-cover scale-[1.06]"
-      />
+      <picture>
+        {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+        <img
+          src={src}
+          alt={alt}
+          width={360}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover scale-[1.06]"
+        />
+      </picture>
     </div>
   );
-}
+});

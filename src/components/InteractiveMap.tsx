@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Check,
   Minus,
   Plus,
   RotateCcw,
@@ -15,6 +14,8 @@ import {
   MapZone,
   UI_TEXT,
 } from '../data/landmarks';
+import { toWebpUrl } from '../utils/media';
+import { MapIndex } from './MapIndex';
 
 interface InteractiveMapProps {
   zone: MapZone;
@@ -29,7 +30,7 @@ interface InteractiveMapProps {
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 2.6;
 
-export function InteractiveMap({
+export const InteractiveMap = memo(function InteractiveMap({
   zone,
   allZoneLandmarks,
   selectedId,
@@ -47,16 +48,36 @@ export function InteractiveMap({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
 
-  const dragStartRef = useRef<{ x: number; y: number; px: number; py: number } | null>(
-    null,
-  );
+  const dragStartRef = useRef<{
+    x: number;
+    y: number;
+    px: number;
+    py: number;
+    maxX: number;
+    maxY: number;
+  } | null>(null);
+  const livePanRef = useRef({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
   const didMoveRef = useRef(false);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const mapLayerRef = useRef<HTMLDivElement>(null);
 
   const asset = MAP_ASSETS[zone];
+  const mapWebpSrc = toWebpUrl(asset.src);
+
+  const cancelPendingRaf = () => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  useEffect(() => cancelPendingRaf, []);
 
   // Reset zoom/pan and transient hover/focus when switching map panel
   useEffect(() => {
+    cancelPendingRaf();
+    livePanRef.current = { x: 0, y: 0 };
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setImgFailed(false);
@@ -86,42 +107,66 @@ export function InteractiveMap({
   const applyZoom = (delta: number) => {
     setZoom((prev) => {
       const next = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +(prev + delta).toFixed(2)));
-      setPan((p) => clampPan(p.x, p.y, next));
+      setPan((p) => {
+        const clamped = clampPan(p.x, p.y, next);
+        livePanRef.current = clamped;
+        return clamped;
+      });
       return next;
     });
   };
 
   const resetView = () => {
+    cancelPendingRaf();
+    livePanRef.current = { x: 0, y: 0 };
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || zoom <= 1) return;
+    if (e.button !== 0 || zoom <= 1 || !viewportRef.current) return;
     didMoveRef.current = false;
+    const rect = viewportRef.current.getBoundingClientRect();
     dragStartRef.current = {
       x: e.clientX,
       y: e.clientY,
-      px: pan.x,
-      py: pan.y,
+      px: livePanRef.current.x,
+      py: livePanRef.current.y,
+      maxX: (rect.width * (zoom - 1)) / 2 + 40,
+      maxY: (rect.height * (zoom - 1)) / 2 + 40,
     };
     setIsDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragStartRef.current) return;
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
+    const start = dragStartRef.current;
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
     if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
       didMoveRef.current = true;
     }
-    setPan(clampPan(dragStartRef.current.px + dx, dragStartRef.current.py + dy, zoom));
+    livePanRef.current = {
+      x: Math.max(-start.maxX, Math.min(start.maxX, start.px + dx)),
+      y: Math.max(-start.maxY, Math.min(start.maxY, start.py + dy)),
+    };
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (mapLayerRef.current) {
+          const { x, y } = livePanRef.current;
+          mapLayerRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${zoom})`;
+        }
+      });
+    }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (dragStartRef.current) {
       dragStartRef.current = null;
+      cancelPendingRaf();
+      setPan({ ...livePanRef.current });
       setIsDragging(false);
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.releasePointerCapture(e.pointerId);
@@ -141,14 +186,26 @@ export function InteractiveMap({
     applyZoom(step);
   };
 
-  // Ordered saved stops that belong to the active map zone
-  const routeStops = savedIds
-    .map((id) => allZoneLandmarks.find((l) => l.id === id))
-    .filter((l): l is Landmark => Boolean(l));
+  const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
 
-  const routePathPoints = routeStops
-    .map((s) => `${s.hotspot.x},${s.hotspot.y}`)
-    .join(' ');
+  // Ordered saved stops that belong to the active map zone
+  const { routeStops, routeIndexMap, routePathPoints } = useMemo(() => {
+    const byId = new Map(allZoneLandmarks.map((l) => [l.id, l]));
+    const stops: Landmark[] = [];
+    const indexMap = new Map<string, number>();
+    for (const id of savedIds) {
+      const match = byId.get(id);
+      if (match) {
+        indexMap.set(id, stops.length);
+        stops.push(match);
+      }
+    }
+    return {
+      routeStops: stops,
+      routeIndexMap: indexMap,
+      routePathPoints: stops.map((s) => `${s.hotspot.x},${s.hotspot.y}`).join(' '),
+    };
+  }, [savedIds, allZoneLandmarks]);
 
   return (
     <div className="bg-[#FFFDF9] rounded-2xl shadow-[0_3px_18px_rgba(44,51,53,0.08)] overflow-hidden flex flex-col">
@@ -245,6 +302,7 @@ export function InteractiveMap({
         }`}
       >
         <div
+          ref={mapLayerRef}
           className="relative z-[1] w-full transition-transform duration-150 ease-out"
           style={{
             maxWidth: zone === 'town' ? '660px' : '100%',
@@ -265,30 +323,33 @@ export function InteractiveMap({
               </p>
             </div>
           ) : (
-            <img
-              src={asset.src}
-              alt={
-                zone === 'town'
-                  ? lang === 'ru'
-                    ? 'Туристическая карта Тивата — Центр города'
-                    : lang === 'cg'
-                      ? 'Turistička mapa Tivta — Centar grada'
-                      : 'Tourist Map of Tivat — Town Center'
-                  : lang === 'ru'
-                    ? 'Туристическая карта Тивата — Залив, острова и Луштица'
-                    : lang === 'cg'
-                      ? 'Turistička mapa Tivta — Zaliv, ostrva i Luštica'
-                      : 'Tourist Map of Tivat — Bay, Islands & Luštica'
-              }
-              draggable={false}
-              width={asset.width}
-              height={asset.height}
-              decoding="async"
-              fetchPriority="high"
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-              className="w-full h-full block rounded-md shadow-md pointer-events-none"
-            />
+            <picture>
+              {mapWebpSrc && <source srcSet={mapWebpSrc} type="image/webp" />}
+              <img
+                src={asset.src}
+                alt={
+                  zone === 'town'
+                    ? lang === 'ru'
+                      ? 'Туристическая карта Тивата — Центр города'
+                      : lang === 'cg'
+                        ? 'Turistička mapa Tivta — Centar grada'
+                        : 'Tourist Map of Tivat — Town Center'
+                    : lang === 'ru'
+                      ? 'Туристическая карта Тивата — Залив, острова и Луштица'
+                      : lang === 'cg'
+                        ? 'Turistička mapa Tivta — Zaliv, ostrva i Luštica'
+                        : 'Tourist Map of Tivat — Bay, Islands & Luštica'
+                }
+                draggable={false}
+                width={asset.width}
+                height={asset.height}
+                decoding="async"
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className="w-full h-full block rounded-md shadow-md pointer-events-none"
+              />
+            </picture>
           )}
 
           {/* Optional dashed nautical route overlay between saved stops */}
@@ -328,10 +389,10 @@ export function InteractiveMap({
             const isSelected = selectedId === spot.id;
             const isHovered = hoveredId === spot.id;
             const isFocused = focusedId === spot.id;
-            const isSaved = savedIds.includes(spot.id);
+            const isSaved = savedSet.has(spot.id);
             const isFilteredMatch =
               activeCategory !== 'all' && spot.category === activeCategory;
-            const routeIndex = routeStops.findIndex((s) => s.id === spot.id);
+            const routeIndex = routeIndexMap.get(spot.id) ?? -1;
 
             // Height percentage scales by container aspect ratio to remain a true circle
             const heightPct = (spot.hotspot.diameter * asset.width) / asset.height;
@@ -441,56 +502,16 @@ export function InteractiveMap({
         </div>
       </div>
 
-      {/* Clean horizontal index strip below the map */}
-      <div className="px-4 sm:px-5 py-4 border-t border-[#A9C7D1]/45 bg-[#FFFDF9] popup-ambient overflow-hidden">
-        <div className="relative z-[1] flex items-center justify-between gap-2 mb-2.5">
-          <h3 className="text-xs font-semibold tracking-wider uppercase text-[#3C4446]">
-            {UI_TEXT.map.legendTitle[lang]} · {UI_TEXT.zones[zone][lang]}
-          </h3>
-          <span className="text-xs text-[#3C4446] tabular-nums">
-            {allZoneLandmarks.length}
-          </span>
-        </div>
-        <div className="relative z-[1] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
-          {allZoneLandmarks.map((spot) => {
-            const isSelected = selectedId === spot.id;
-            const isFilteredMatch =
-              activeCategory !== 'all' && spot.category === activeCategory;
-            const isSaved = savedIds.includes(spot.id);
-            return (
-              <button
-                key={spot.id}
-                type="button"
-                onClick={() => onSelectLandmark(spot.id)}
-                className={`flex items-center gap-2.5 text-left py-2 px-3 -mx-2 rounded-full transition-all duration-200 cursor-pointer text-sm ${
-                  isSelected
-                    ? 'bg-[#A9C7D1]/30 text-[#165B73] font-semibold'
-                    : isFilteredMatch
-                      ? 'bg-[#4D6A4D]/14 text-[#2C3335] font-semibold ring-1 ring-inset ring-[#4D6A4D]/35 hover:bg-[#4D6A4D]/22'
-                      : 'text-[#2C3335] hover:bg-[#A9C7D1]/20 hover:text-[#165B73]'
-                }`}
-              >
-                <span
-                  className={`tabular-nums font-semibold w-5 shrink-0 ${
-                    isFilteredMatch && !isSelected
-                      ? 'text-[#4D6A4D]'
-                      : 'text-[#735538]'
-                  }`}
-                >
-                  {spot.number}.
-                </span>
-                <span className="truncate">{spot.name[lang]}</span>
-                {isSaved && (
-                  <span className="ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#4D6A4D] text-[#FFFDF9] text-[10px] font-semibold shrink-0 shadow-xs">
-                    <Check className="w-3 h-3 shrink-0" strokeWidth={2.4} />
-                    {UI_TEXT.detail.saved[lang]}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* Extracted memoized index strip below the map */}
+      <MapIndex
+        zone={zone}
+        landmarks={allZoneLandmarks}
+        selectedId={selectedId}
+        activeCategory={activeCategory}
+        savedSet={savedSet}
+        lang={lang}
+        onSelectLandmark={onSelectLandmark}
+      />
     </div>
   );
-}
+});

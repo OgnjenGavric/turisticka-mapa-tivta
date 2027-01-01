@@ -57,12 +57,26 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: [
             '**/*.{js,css,html,ico,png,svg,woff,woff2}',
-            'assets/tivat-map-*.jpg',
-            'assets/spots/*.jpg',
+            'assets/tivat-map-*.webp',
+            'assets/spots/*.webp',
           ],
           globIgnores: ['**/assets/aistudio/**'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: /\/assets\/(?:tivat-map-[^/]+|spots\/[^/]+)\.jpg$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'jpg-fallback-cache',
+                expiration: {
+                  maxEntries: 24,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -113,6 +127,10 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const distAiStudioAssets = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distAiStudioAssets)) {
+            fs.rmSync(distAiStudioAssets, {recursive: true, force: true});
           }
         },
       },
